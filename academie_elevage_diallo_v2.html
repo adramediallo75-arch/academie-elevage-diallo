@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#176b3a">
+<title>Académie Élevage Diallo — Espace apprenant</title>
+<style>
+:root{--g:#176b3a;--d:#123322;--y:#f2bd35;--bg:#f5f8f4;--line:#e1e9e1}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#203128;background:var(--bg);line-height:1.5}
+header{background:var(--d);color:#fff;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800}.brand span{color:var(--y)}nav{display:flex;gap:15px;flex-wrap:wrap}nav a{color:#fff;text-decoration:none}
+main{max-width:1050px;margin:30px auto;padding:0 16px}.hero{background:linear-gradient(120deg,var(--d),var(--g));color:#fff;border-radius:18px;padding:30px;margin-bottom:22px}
+.hero h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.1;margin:8px 0}.hero p{max-width:680px;color:#e7f0e9}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:20px;box-shadow:0 5px 20px #1233220a}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{margin:12px 0}label{display:block;font-weight:700;margin-bottom:5px}input{width:100%;padding:12px;border:1px solid #cbd8cd;border-radius:8px;font-size:1rem}
+button,.btn{border:0;background:var(--g);color:#fff;padding:12px 17px;border-radius:8px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary{background:#eaf2eb;color:var(--d)}.muted{color:#64736a;font-size:.9rem}.hidden{display:none!important}
+.course{border:1px solid var(--line);border-radius:12px;padding:17px;background:#fff}.price{font-weight:800;color:var(--g)}.badge{display:inline-block;background:#eaf4ec;color:var(--g);border-radius:30px;padding:3px 9px;font-size:.8rem}
+.notice{background:#fff7df;border:1px solid #f0d88e;border-radius:10px;padding:13px;color:#5b4817}
+#status{margin-top:12px;font-weight:700}.success{color:var(--g)}.error{color:#a52a2a}
+footer{text-align:center;color:#65746a;padding:25px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}header{align-items:flex-start}nav{gap:10px}}
+</style>
+</head>
+<body>
+<header><div class="brand">🐓 ACADÉMIE <span>ÉLEVAGE DIALLO</span></div><nav><a href="#cours">Formations</a><a href="#compte">Mon compte</a><a href="https://wa.me/221765677043" target="_blank" rel="noopener">WhatsApp</a></nav></header>
+<main>
+<section class="hero"><span class="badge">Plateforme de formation</span><h1>Apprenez l'aviculture à votre rythme.</h1><p>Créez votre espace apprenant, découvrez les cours et préparez votre parcours de formation avec Académie Élevage Diallo.</p></section>
+<section class="panel" id="compte">
+<h2>Mon espace apprenant</h2>
+<div class="grid">
+<form id="register"><h3>Créer un compte</h3>
+<div class="field"><label for="name">Nom complet</label><input id="name" required autocomplete="name"></div>
+<div class="field"><label for="email">Adresse e-mail</label><input id="email" type="email" required autocomplete="email"></div>
+<div class="field"><label for="password">Mot de passe (démo)</label><input id="password" type="password" minlength="6" required autocomplete="new-password"></div>
+<button type="submit">Créer mon compte</button></form>
+<form id="login"><h3>Déjà inscrit ?</h3>
+<div class="field"><label for="loginEmail">Adresse e-mail</label><input id="loginEmail" type="email" required autocomplete="username"></div>
+<div class="field"><label for="loginPassword">Mot de passe</label><input id="loginPassword" type="password" required autocomplete="current-password"></div>
+<button type="submit">Se connecter</button></form>
+</div><div id="status" role="status" aria-live="polite"></div>
+<div id="welcome" class="hidden"><p class="success" id="welcomeText"></p><button class="secondary" id="logout" type="button">Se déconnecter</button></div>
+</section>
+<section class="panel" id="cours"><h2>Catalogue des formations</h2><p class="muted">Chaque formation est affichée à 1 000 FCFA. Le paiement réel et l'ouverture des cours seront activés après installation du système sécurisé.</p>
+<div class="grid">
+<article class="course"><span class="badge">Débutant</span><h3>Débuter en aviculture</h3><p>Les bases pour organiser un petit élevage.</p><p class="price">1 000 FCFA</p><button type="button" class="buy" data-course="Débuter en aviculture">Choisir ce cours</button></article>
+<article class="course"><span class="badge">Alimentation</span><h3>Alimentation des volailles</h3><p>Comprendre les besoins nutritionnels.</p><p class="price">1 000 FCFA</p><button type="button" class="buy" data-course="Alimentation des volailles">Choisir ce cours</button></article>
+<article class="course"><span class="badge">Santé</span><h3>Maladies et prévention</h3><p>Principales maladies et mesures préventives.</p><p class="price">1 000 FCFA</p><button type="button" class="buy" data-course="Maladies et prévention">Choisir ce cours</button></article>
+<article class="course"><span class="badge">Incubation</span><h3>Incubation artificielle</h3><p>Les paramètres essentiels de l'incubation.</p><p class="price">1 000 FCFA</p><button type="button" class="buy" data-course="Incubation artificielle">Choisir ce cours</button></article>
+</div></section>
+<section class="notice"><strong>À savoir :</strong> cette version est une démonstration. Les comptes sont enregistrés uniquement dans le navigateur de cet appareil, sans sécurité adaptée à un vrai service. N'utilisez pas de vrai mot de passe. Aucun paiement n'est effectué ici. Pour publier le site, il faudra créer un serveur sécurisé, une base de données et intégrer officiellement Wave/Orange Money avec l'aide d'un adulte responsable.</section>
+</main><footer>© 2026 Académie Élevage Diallo — Mboss, Kaolack</footer>
+<script>
+const $=id=>document.getElementById(id), key='aed_demo_users', current='aed_demo_current';
+function users(){try{return JSON.parse(localStorage.getItem(key)||'{}')}catch{return {}}}
+function say(msg,kind=''){ $('status').textContent=msg;$('status').className=kind}
+function showUser(email){const u=users()[email];if(!u)return;$('welcome').classList.remove('hidden');$('welcomeText').textContent='Bienvenue, '+u.name+' ! Votre espace de démonstration est ouvert.';localStorage.setItem(current,email)}
+$('register').addEventListener('submit',e=>{e.preventDefault();const name=$('name').value.trim(),email=$('email').value.trim().toLowerCase(),password=$('password').value;const all=users();if(all[email])return say('Cette adresse possède déjà un compte de démonstration.','error');all[email]={name,password};localStorage.setItem(key,JSON.stringify(all));showUser(email);say('Compte de démonstration créé.','success');e.target.reset()});
+$('login').addEventListener('submit',e=>{e.preventDefault();const email=$('loginEmail').value.trim().toLowerCase(),password=$('loginPassword').value,u=users()[email];if(!u||u.password!==password)return say('Adresse e-mail ou mot de passe incorrect.','error');showUser(email);say('Connexion réussie.','success');e.target.reset()});
+$('logout').addEventListener('click',()=>{localStorage.removeItem(current);$('welcome').classList.add('hidden');say('Vous êtes déconnecté.')});
+document.querySelectorAll('.buy').forEach(b=>b.addEventListener('click',()=>{if(!localStorage.getItem(current)){say('Créez un compte ou connectez-vous avant de choisir une formation.','error');$('compte').scrollIntoView({behavior:'smooth'});return}say('Formation sélectionnée : '+b.dataset.course+'. Le paiement n’est pas encore activé.','success')}));
+const saved=localStorage.getItem(current);if(saved&&users()[saved])showUser(saved);
+</script>
+</body></html>
