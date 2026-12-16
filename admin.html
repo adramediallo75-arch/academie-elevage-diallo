@@ -1,210 +1,72 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Administration - Académie Élevage Diallo</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Académie Élevage Diallo</title>
 <style>
-body {
-    font-family: Arial, sans-serif;
-    background: #f1f5f1;
-    margin: 0;
-    padding: 15px;
-}
-header {
-    background: #176b35;
-    color: white;
-    text-align: center;
-    padding: 20px;
-    border-radius: 10px;
-}
-.container {
-    background: white;
-    padding: 18px;
-    margin-top: 20px;
-    border-radius: 10px;
-}
-input, textarea, button {
-    width: 100%;
-    padding: 12px;
-    margin: 8px 0;
-    box-sizing: border-box;
-    border-radius: 6px;
-}
-input, textarea {
-    border: 1px solid #ccc;
-}
-button {
-    background: #176b35;
-    color: white;
-    border: none;
-    font-weight: bold;
-}
-.course {
-    border: 1px solid #ddd;
-    padding: 12px;
-    margin-top: 12px;
-    border-radius: 8px;
-}
-.delete {
-    background: #c62828;
-}
-a {
-    color: #176b35;
-}
+body{font-family:Arial;background:#f0f2f5;margin:0;padding:20px}
+.box{background:white;max-width:600px;margin:auto;padding:20px;border-radius:15px}
+h1{color:#16a34a;text-align:center}
+input,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
+button{background:#16a34a;color:white;border:none;padding:13px;width:100%;border-radius:10px;font-size:16px;font-weight:bold}
+.carte{background:#f9fafb;padding:12px;border-radius:10px;margin-top:10px}
 </style>
 </head>
-
 <body>
-
-<header>
-<h2>ACADÉMIE ÉLEVAGE DIALLO</h2>
-<p>Espace administrateur</p>
-</header>
-
-<div class="container">
-
-<h3>Ajouter une formation</h3>
-
-<input id="titre" placeholder="Titre de la formation">
-
-<textarea id="description"
-placeholder="Description de la formation"></textarea>
-
-<input id="prix" type="number"
-placeholder="Prix en FCFA">
-
-<input id="lien" type="url"
-placeholder="Lien du PDF ou de la vidéo">
-
-<button onclick="ajouterFormation()">
-AJOUTER LA FORMATION
-</button>
-
-</div>
-
-<div class="container">
-<h3>Mes formations</h3>
-<div id="liste"></div>
-</div>
-
-<script>
-
-let formations = JSON.parse(
-localStorage.getItem("formationsDiallo") || "[]"
-);
-
-function afficherFormations() {
-
-let liste = document.getElementById("liste");
-liste.innerHTML = "";
-
-formations.forEach((f, index) => {
-
-liste.innerHTML += `
-<div class="course">
-<h3>${echapper(f.titre)}</h3>
-<p>${echapper(f.description)}</p>
-<strong>${f.prix} FCFA</strong>
-<br><br>
-<a href="${f.lien}" target="_blank" rel="noopener">
-Ouvrir la formation
-</a>
-<button class="delete"
-onclick="supprimerFormation(${index})">
-SUPPRIMER
-</button>
-</div>
-`;
-
-});
-
-}
-
-function ajouterFormation() {
-
-let titre = document.getElementById("titre").value.trim();
-let description = document.getElementById("description").value.trim();
-let prix = Number(document.getElementById("prix").value);
-let lien = document.getElementById("lien").value.trim();
-
-if (!titre || !description || !prix || prix < 0 || !lien) {
-alert("Remplis correctement tous les champs.");
-return;
-}
-
-try {
-let url = new URL(lien);
-if (url.protocol !== "https:" && url.protocol !== "http:") {
-alert("Le lien doit commencer par https:// ou http://");
-return;
-}
-} catch {
-alert("Entre un lien valide.");
-return;
-}
-
-formations.push({
-titre,
-description,
-prix,
-lien
-});
-
-localStorage.setItem(
-"formationsDiallo",
-JSON.stringify(formations)
-);
-
-document.getElementById("titre").value = "";
-document.getElementById("description").value = "";
-document.getElementById("prix").value = "";
-document.getElementById("lien").value = "";
-
-afficherFormations();
-
-alert("Formation ajoutée !");
-
-}
-
-function supprimerFormation(index) {
-
-if (confirm("Supprimer cette formation ?")) {
-
-formations.splice(index, 1);
-
-localStorage.setItem(
-"formationsDiallo",
-JSON.stringify(formations)
-);
-
-afficherFormations();
-
-}
-
-}
-
-function echapper(texte) {
-return String(texte).replace(/[&<>"']/g, c => ({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
-}[c]));
-}
-
-afficherFormations();
-
-</script>
-
-</body>
-</html> 
 <script>
 let mot = prompt("🔒 Mot de passe Admin :");
-if (mot !== "Diallo2026") {
+if(mot !== "Diallo2026"){
   alert("Mot de passe incorrect !");
   window.location.href = "academie_elevage_diallo_v2.html";
 }
 </script>
+
+<div class="box">
+<h1>ACADÉMIE ÉLEVAGE DIALLO<br>Admin</h1>
+<p style="text-align:center">Ajouter une formation</p>
+
+<input id="titre" placeholder="Titre de la formation">
+<textarea id="desc" placeholder="Description"></textarea>
+<input id="prix" type="number" placeholder="Prix en FCFA">
+<button onclick="ajouter()">+ Ajouter la formation</button>
+
+<div id="liste"></div>
+<br>
+<a href="academie_elevage_diallo_v2.html">← Retour au site</a>
+</div>
+
+<script>
+function afficher(){
+  let formations = JSON.parse(localStorage.getItem("formations") || "[]");
+  let html = "<h3>Formations enregistrées :</h3>";
+  formations.forEach((f,i)=>{
+    html += `<div class="carte"><b>${f.titre}</b><br>${f.desc}<br><b>${f.prix} FCFA</b><br><button onclick="supprimer(${i})" style="background:red;margin-top:8px">Supprimer</button></div>`;
+  });
+  document.getElementById("liste").innerHTML = html;
+}
+function ajouter(){
+  let t = document.getElementById("titre").value;
+  let d = document.getElementById("desc").value;
+  let p = document.getElementById("prix").value;
+  if(!t || !p){ alert("Mets le titre et le prix"); return; }
+  let formations = JSON.parse(localStorage.getItem("formations") || "[]");
+  formations.push({titre:t, desc:d, prix:p});
+  localStorage.setItem("formations", JSON.stringify(formations));
+  document.getElementById("titre").value="";
+  document.getElementById("desc").value="";
+  document.getElementById("prix").value="";
+  afficher();
+  alert("Formation ajoutée !");
+}
+function supprimer(i){
+  let formations = JSON.parse(localStorage.getItem("formations") || "[]");
+  formations.splice(i,1);
+  localStorage.setItem("formations", JSON.stringify(formations));
+  afficher();
+}
+afficher();
+</script>
+</body>
+</html>
