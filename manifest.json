@@ -1,0 +1,16 @@
+{
+  "name": "Académie Élevage Diallo",
+  "short_name": "Élevage Diallo",
+  "description": "Apprends l'élevage, gagne ta vie",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1a7a2e",
+  "theme_color": "#1a7a2e",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/616/616408.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
