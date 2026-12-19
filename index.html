@@ -31,15 +31,32 @@ footer{text-align:center;padding:20px;color:#777;font-size:13px}
 
 <div class="container">
 
-<div class="card">
+<!-- CONNEXION -->
+<div class="card" id="blocConnexion">
 <h2>Bienvenue, ADRAMÉ DIALLO</h2>
 <p>Connectez-vous pour accéder à vos formations.</p>
 <label>Email</label>
 <input type="email" placeholder="votre@email.com">
 <label>Mot de passe</label>
 <input type="password" placeholder="••••••••">
-<button>Se connecter</button>
-<p style="text-align:center;font-size:13px">Pas de compte ? <a href="#">S'inscrire</a></p>
+<button onclick="alert('Connexion bientôt disponible')">Se connecter</button>
+<p style="text-align:center;font-size:13px">Pas de compte ? <a href="#" onclick="afficherInscription(); return false;">S'inscrire</a></p>
+</div>
+
+<!-- INSCRIPTION - CACHÉ AU DÉBUT -->
+<div class="card" id="blocInscription" style="display:none">
+<h2>Créer un compte</h2>
+<p>Crée ton compte pour accéder aux formations.</p>
+<label>Nom complet</label>
+<input type="text" placeholder="Ex: Adramé Diallo">
+<label>Téléphone / WhatsApp</label>
+<input type="tel" placeholder="Ex: 76 567 70 43">
+<label>Email</label>
+<input type="email" placeholder="votre@email.com">
+<label>Mot de passe</label>
+<input type="password" placeholder="Crée un mot de passe">
+<button onclick="creerCompte()">Créer mon compte</button>
+<p style="text-align:center;font-size:13px">Déjà un compte ? <a href="#" onclick="afficherConnexion(); return false;">Se connecter</a></p>
 </div>
 
 <h2>📚 Catalogue des formations</h2>
@@ -50,7 +67,7 @@ footer{text-align:center;padding:20px;color:#777;font-size:13px}
 <h3>Débuter en aviculture</h3>
 <p>Les bases pour réussir ton premier élevage de poulets.</p>
 <p class="prix">1 000 FCFA</p>
-<button>Choisir ce cours</button>
+<button onclick="choisirCours('Débuter en aviculture')">Choisir ce cours</button>
 </div>
 
 <div class="card">
@@ -58,7 +75,7 @@ footer{text-align:center;padding:20px;color:#777;font-size:13px}
 <h3>Alimentation des volailles</h3>
 <p>Formuler tes propres aliments et réduire les coûts.</p>
 <p class="prix">1 000 FCFA</p>
-<button>Choisir ce cours</button>
+<button onclick="choisirCours('Alimentation des volailles')">Choisir ce cours</button>
 </div>
 
 <div class="card">
@@ -66,8 +83,48 @@ footer{text-align:center;padding:20px;color:#777;font-size:13px}
 <h3>Incubation artificielle</h3>
 <p>Maîtrise la couveuse, température et humidité.</p>
 <p class="prix">1 000 FCFA</p>
-<button>Choisir ce cours</button>
+<button onclick="choisirCours('Incubation artificielle')">Choisir ce cours</button>
 </div>
 
 <div class="card">
 <span class="badge">Santé</span>
+<h3>Santé et vaccination</h3>
+<p>Protéger tes poussins contre les maladies.</p>
+<p class="prix">1 000 FCFA</p>
+<button onclick="choisirCours('Santé et vaccination')">Choisir ce cours</button>
+</div>
+</div>
+
+<div class="card">
+<h2>🥚 Service Couvaison</h2>
+<p>Poulet : <b>200 F / œuf</b> - 21 jours</p>
+<p>Dinde : <b>400 F / œuf</b> - 28 jours</p>
+<p>Oie : <b>500 F / œuf</b> - 30 jours</p>
+<button onclick="window.open('https://wa.me/221765677043?text=Bonjour, je veux réserver une couvaison','_blank')">Réserver une couvaison sur WhatsApp</button>
+</div>
+
+</div>
+
+<footer>© 2026 Académie Élevage Diallo - Dakar, Sénégal</footer>
+
+<script>
+function afficherInscription(){
+  document.getElementById('blocConnexion').style.display = 'none';
+  document.getElementById('blocInscription').style.display = 'block';
+}
+function afficherConnexion(){
+  document.getElementById('blocInscription').style.display = 'none';
+  document.getElementById('blocConnexion').style.display = 'block';
+}
+function creerCompte(){
+  alert('Compte créé avec succès ! Tu peux maintenant te connecter.');
+  afficherConnexion();
+}
+function choisirCours(nomCours){
+  var message = "Bonjour Élevage Diallo, je veux acheter la formation : " + nomCours + " (1 000 FCFA). Comment je paie ?";
+  window.open("https://wa.me/221765677043?text=" + encodeURIComponent(message), "_blank");
+}
+</script>
+
+</body>
+</html>
