@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -6,66 +5,92 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin - Académie Élevage Diallo</title>
 <style>
-body{font-family:Arial;background:#f0f2f5;margin:0;padding:20px}
-.box{background:white;max-width:600px;margin:auto;padding:20px;border-radius:15px}
-h1{color:#16a34a;text-align:center}
-input,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
-button{background:#16a34a;color:white;border:none;padding:13px;width:100%;border-radius:10px;font-size:16px;font-weight:bold}
-.carte{background:#f9fafb;padding:12px;border-radius:10px;margin-top:10px}
+body{font-family:Arial,sans-serif;margin:0;background:#f4f8f2;color:#222}
+header{background:#1a7a2e;color:#fff;padding:20px;text-align:center}
+header h1{margin:0;font-size:26px}
+.container{max-width:900px;margin:auto;padding:15px}
+.card{background:#fff;border-radius:12px;padding:20px;margin:15px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+input,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{background:#1a7a2e;color:#fff;border:none;padding:12px 18px;border-radius:8px;cursor:pointer;font-weight:bold;width:100%}
+button:hover{background:#146622}
+.btn-rouge{background:#c62828}
+.cours{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.cours .card{margin:0}
+.prix{color:#1a7a2e;font-weight:bold;font-size:20px}
+.badge{background:#ffe9b0;padding:4px 10px;border-radius:20px;font-size:12px}
+.paiement{background:#eaf7ec;padding:10px;border-radius:8px;font-size:13px;margin:10px 0}
+footer{text-align:center;padding:20px;color:#777;font-size:13px}
+@media(max-width:600px){.cours{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<script>
-let mot = prompt("🔒 Mot de passe Admin :");
-if(mot !== "Diallo2026"){
-  alert("Mot de passe incorrect !");
-  window.location.href = "academie_elevage_diallo_v2.html";
-}
-</script>
-
-<div class="box">
-<h1>ACADÉMIE ÉLEVAGE DIALLO<br>Admin</h1>
-<p style="text-align:center">Ajouter une formation</p>
-
-<input id="titre" placeholder="Titre de la formation">
-<textarea id="desc" placeholder="Description"></textarea>
-<input id="prix" type="number" placeholder="Prix en FCFA">
-<button onclick="ajouter()">+ Ajouter la formation</button>
-
-<div id="liste"></div>
-<br>
-<a href="academie_elevage_diallo_v2.html">← Retour au site</a>
+<header>
+<h1>🐔 Admin - Académie Élevage Diallo</h1>
+<p>Gère tes formations + PDF ici</p>
+<p>💳 Paiement : Wave / Orange Money : 76 567 70 43</p>
+</header>
+<div class="container">
+<div class="card">
+<h2>➕ Ajouter une formation</h2>
+<label>Titre</label>
+<input id="titre" type="text" placeholder="Ex: Tomate Conserve">
+<label>Description</label>
+<textarea id="desc" placeholder="Ex: Conservation de la tomate"></textarea>
+<label>Prix en FCFA</label>
+<input id="prix" type="number" placeholder="Ex: 1000">
+<label>Catégorie</label>
+<input id="badge" type="text" placeholder="Ex: Agro, Volaille...">
+<label>📄 Lien PDF (optionnel)</label>
+<input id="pdf" type="text" placeholder="Ex: https://.../tomate.pdf ou tomate.pdf">
+<small>Tu upload d'abord le PDF sur GitHub, puis tu colles son lien ici.</small>
+<br><br>
+<button onclick="ajouterCours()">+ Ajouter la formation</button>
+<br><br>
+<button onclick="reinitialiser()" style="background:#777">↺ Remettre les 12 cours d'origine</button>
 </div>
 
+<h2>📚 Formations enregistrées</h2>
+<div class="cours" id="liste"></div>
+</div>
+<footer>© 2026 Académie Élevage Diallo - Admin</footer>
 <script>
+var coursDefaut = [
+{titre:"Volaille & Bâtiment Volaille",desc:"Élevage de la volaille et construction du bâtiment, de A à Z.",prix:1000,badge:"Volaille",pdf:""},
+{titre:"Porcs - Élevage et Technique",desc:"Élevage et technique du porc, alimentation, santé et vente.",prix:1000,badge:"Porcs",pdf:""},
+{titre:"Aliment - Apprendre",desc:"Apprendre à fabriquer ton aliment, moins cher et plus efficace.",prix:1000,badge:"Aliment",pdf:""},
+{titre:"Produit Bio & Soins Biologiques",desc:"Traitement et soins biologiques, produits bio pour ton élevage.",prix:1000,badge:"Bio",pdf:""},
+{titre:"Tomate Conserve",desc:"Conservation de la tomate et transformation, pour ne plus perdre.",prix:1000,badge:"Tomate",pdf:""},
+{titre:"Plantes et Médecine",desc:"Les plantes qui soignent tes animaux et tes plantes.",prix:1000,badge:"Plantes",pdf:""},
+{titre:"Probiotique",desc:"La probiotique pour des animaux en bonne santé.",prix:1000,badge:"Santé",pdf:""},
+{titre:"Antibiotique en Élevage",desc:"Bien utiliser les antibiotiques en élevage, quand et comment.",prix:1000,badge:"Santé",pdf:""},
+{titre:"Soja - Lait Fabrication",desc:"Fabrication du lait de soja et transformation du soja.",prix:1000,badge:"Transformation",pdf:""},
+{titre:"Voix du Paysan - Agro Élevage",desc:"La voix du paysan, agro et élevage pour réussir au village.",prix:1000,badge:"Agro",pdf:""},
+{titre:"Dossier Agro",desc:"Tout le dossier agro, documents et guides pour ton projet.",prix:1000,badge:"Agro",pdf:""},
+{titre:"Vidéos Élevage & Agronomique",desc:"Vidéos pour mieux observer et apprendre l'élevage et l'agronomie.",prix:1000,badge:"Vidéos",pdf:""}
+];
+function getCours(){ var s = localStorage.getItem('coursDiallo'); if(!s){ localStorage.setItem('coursDiallo', JSON.stringify(coursDefaut)); return coursDefaut; } return JSON.parse(s); }
+function saveCours(l){ localStorage.setItem('coursDiallo', JSON.stringify(l)); afficher(); }
 function afficher(){
-  let formations = JSON.parse(localStorage.getItem("formations") || "[]");
-  let html = "<h3>Formations enregistrées :</h3>";
-  formations.forEach((f,i)=>{
-    html += `<div class="carte"><b>${f.titre}</b><br>${f.desc}<br><b>${f.prix} FCFA</b><br><button onclick="supprimer(${i})" style="background:red;margin-top:8px">Supprimer</button></div>`;
+  var liste = getCours(); var html = "";
+  liste.forEach(function(c,i){
+    var pdfBtn = c.pdf ? '<p>📄 PDF : <a href="'+c.pdf+'" target="_blank">Voir le PDF</a></p>' : '<p style="color:#888">Pas de PDF</p>';
+    html += '<div class="card"><span class="badge">'+c.badge+'</span><h3>'+c.titre+'</h3><p>'+c.desc+'</p><p class="prix">'+c.prix+' FCFA</p>'+pdfBtn+'<button class="btn-rouge" onclick="supprimer('+i+')">Supprimer</button></div>';
   });
-  document.getElementById("liste").innerHTML = html;
+  document.getElementById('liste').innerHTML = html;
 }
-function ajouter(){
-  let t = document.getElementById("titre").value;
-  let d = document.getElementById("desc").value;
-  let p = document.getElementById("prix").value;
-  if(!t || !p){ alert("Mets le titre et le prix"); return; }
-  let formations = JSON.parse(localStorage.getItem("formations") || "[]");
-  formations.push({titre:t, desc:d, prix:p});
-  localStorage.setItem("formations", JSON.stringify(formations));
-  document.getElementById("titre").value="";
-  document.getElementById("desc").value="";
-  document.getElementById("prix").value="";
-  afficher();
-  alert("Formation ajoutée !");
+function ajouterCours(){
+  var titre = document.getElementById('titre').value;
+  var desc = document.getElementById('desc').value;
+  var prix = document.getElementById('prix').value || 1000;
+  var badge = document.getElementById('badge').value || "Formation";
+  var pdf = document.getElementById('pdf').value || "";
+  if(!titre){ alert('Mets le titre'); return; }
+  var liste = getCours(); liste.push({titre:titre, desc:desc, prix:parseInt(prix), badge:badge, pdf:pdf}); saveCours(liste);
+  document.getElementById('titre').value=""; document.getElementById('desc').value=""; document.getElementById('prix').value=""; document.getElementById('badge').value=""; document.getElementById('pdf').value="";
+  alert('Formation ajoutée avec PDF !');
 }
-function supprimer(i){
-  let formations = JSON.parse(localStorage.getItem("formations") || "[]");
-  formations.splice(i,1);
-  localStorage.setItem("formations", JSON.stringify(formations));
-  afficher();
-}
+function supprimer(i){ if(!confirm('Supprimer ce cours ?')) return; var liste = getCours(); liste.splice(i,1); saveCours(liste); }
+function reinitialiser(){ if(!confirm('Remettre les 12 cours ?')) return; saveCours(coursDefaut); }
 afficher();
 </script>
 </body>
