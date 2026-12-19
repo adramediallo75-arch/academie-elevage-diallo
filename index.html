@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
@@ -14,6 +14,7 @@ header p{margin:5px 0 0}
 input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
 button{background:#1a7a2e;color:#fff;border:none;padding:12px 18px;border-radius:8px;cursor:pointer;font-weight:bold;width:100%}
 button:hover{background:#146622}
+.btn-blanc{background:#fff;color:#1a7a2e;border:2px solid #1a7a2e}
 .cours{display:grid;grid-template-columns:1fr 1fr;gap:15px}
 .cours .card{margin:0}
 .prix{color:#1a7a2e;font-weight:bold;font-size:20px}
@@ -35,18 +36,20 @@ footer{text-align:center;padding:20px;color:#777;font-size:13px}
 
 <div class="card" id="blocConnexion">
 <h2>Bienvenue, ADRAMÉ DIALLO</h2>
-<p>Connectez-vous pour accéder à vos formations.</p>
+<p>Connectez-vous pour accéder à vos formations. <b>Pas obligatoire</b> : tu peux commander sans compte.</p>
 <label>Email</label>
 <input type="email" placeholder="votre@email.com">
 <label>Mot de passe</label>
 <input type="password" placeholder="••••••••">
 <button onclick="alert('Connexion bientôt disponible')">Se connecter</button>
+<br><br>
+<button class="btn-blanc" onclick="document.getElementById('catalogue').scrollIntoView({behavior:'smooth'})">👉 Voir les cours sans créer de compte</button>
 <p style="text-align:center;font-size:13px">Pas de compte ? <a href="#" onclick="afficherInscription(); return false;">S'inscrire</a></p>
 </div>
 
 <div class="card" id="blocInscription" style="display:none">
 <h2>Créer un compte</h2>
-<p>Crée ton compte pour accéder aux formations.</p>
+<p>Crée ton compte pour accéder aux formations. C'est gratuit, mais pas obligatoire.</p>
 <label>Nom complet</label>
 <input type="text" placeholder="Ex: Adramé Diallo">
 <label>Téléphone / WhatsApp</label>
@@ -59,7 +62,8 @@ footer{text-align:center;padding:20px;color:#777;font-size:13px}
 <p style="text-align:center;font-size:13px">Déjà un compte ? <a href="#" onclick="afficherConnexion(); return false;">Se connecter</a></p>
 </div>
 
-<h2>📚 Catalogue des formations</h2>
+<h2 id="catalogue">📚 Catalogue des formations - Sans compte, commande direct sur WhatsApp</h2>
+<p style="text-align:center">👉 Clique sur <b>Choisir ce cours</b>, ça ouvre WhatsApp direct, sans compte.</p>
 
 <div class="cours">
 
@@ -72,4 +76,89 @@ footer{text-align:center;padding:20px;color:#777;font-size:13px}
 <button onclick="choisirCours('Volaille et Batiment Volaille')">Choisir ce cours</button>
 </div>
 
-<div
+<div class="card">
+<span class="badge">Porcs</span>
+<h3>Porcs - Élevage et Technique</h3>
+<p>Élevage et technique du porc, alimentation, santé et vente.</p>
+<p class="prix">1 000 FCFA</p>
+<div class="paiement">💳 Wave / OM : <b>76 567 70 43</b><br>Après paiement, envoie la capture sur WhatsApp</div>
+<button onclick="choisirCours('Porcs - Elevage et Technique')">Choisir ce cours</button>
+</div>
+
+<div class="card">
+<span class="badge">Aliment</span>
+<h3>Aliment - Apprendre</h3>
+<p>Apprendre à fabriquer ton aliment, moins cher et plus efficace.</p>
+<p class="prix">1 000 FCFA</p>
+<div class="paiement">💳 Wave / OM : <b>76 567 70 43</b><br>Après paiement, envoie la capture sur WhatsApp</div>
+<button onclick="choisirCours('Aliment Apprendre')">Choisir ce cours</button>
+</div>
+
+<div class="card">
+<span class="badge">Bio</span>
+<h3>Produit Bio & Soins Biologiques</h3>
+<p>Traitement et soins biologiques, produits bio pour ton élevage.</p>
+<p class="prix">1 000 FCFA</p>
+<div class="paiement">💳 Wave / OM : <b>76 567 70 43</b><br>Après paiement, envoie la capture sur WhatsApp</div>
+<button onclick="choisirCours('Produit Bio et Soins Biologiques')">Choisir ce cours</button>
+</div>
+
+<div class="card">
+<span class="badge">Tomate</span>
+<h3>Tomate Conserve</h3>
+<p>Conservation de la tomate et transformation, pour ne plus perdre.</p>
+<p class="prix">1 000 FCFA</p>
+<div class="paiement">💳 Wave / OM : <b>76 567 70 43</b><br>Après paiement, envoie la capture sur WhatsApp</div>
+<button onclick="choisirCours('Tomate Conserve')">Choisir ce cours</button>
+</div>
+
+<div class="card">
+<span class="badge">Plantes</span>
+<h3>Plantes et Médecine</h3>
+<p>Les plantes qui soignent tes animaux et tes plantes.</p>
+<p class="prix">1 000 FCFA</p>
+<div class="paiement">💳 Wave / OM : <b>76 567 70 43</b><br>Après paiement, envoie la capture sur WhatsApp</div>
+<button onclick="choisirCours('Plantes et Medecine')">Choisir ce cours</button>
+</div>
+
+<div class="card">
+<span class="badge">Santé</span>
+<h3>Probiotique</h3>
+<p>La probiotique pour des animaux en bonne santé, sans trop de médicaments.</p>
+<p class="prix">1 000 FCFA</p>
+<div class="paiement">💳 Wave / OM : <b>76 567 70 43</b><br>Après paiement, envoie la capture sur WhatsApp</div>
+<button onclick="choisirCours('Probiotique')">Choisir ce cours</button>
+</div>
+
+<div class="card">
+<span class="badge">Santé</span>
+<h3>Antibiotique en Élevage</h3>
+<p>Bien utiliser les antibiotiques en élevage, quand et comment.</p>
+<p class="prix">1 000 FCFA</p>
+<div class="paiement">💳 Wave / OM : <b>76 567 70 43</b><br>Après paiement, envoie la capture sur WhatsApp</div>
+<button onclick="choisirCours('Antibiotique en Elevage')">Choisir ce cours</button>
+</div>
+
+<div class="card">
+<span class="badge">Transformation</span>
+<h3>Soja - Lait Fabrication</h3>
+<p>Fabrication du lait de soja et transformation du soja.</p>
+<p class="prix">1 000 FCFA</p>
+<div class="paiement">💳 Wave / OM : <b>76 567 70 43</b><br>Après paiement, envoie la capture sur WhatsApp</div>
+<button onclick="choisirCours('Soja Lait Fabrication')">Choisir ce cours</button>
+</div>
+
+<div class="card">
+<span class="badge">Agro</span>
+<h3>Voix du Paysan - Agro Élevage</h3>
+<p>La voix du paysan, agro et élevage pour réussir au village.</p>
+<p class="prix">1 000 FCFA</p>
+<div class="paiement">💳 Wave / OM : <b>76 567 70 43</b><br>Après paiement, envoie la capture sur WhatsApp</div>
+<button onclick="choisirCours('Voix du Paysan Agro Elevage')">Choisir ce cours</button>
+</div>
+
+<div class="card">
+<span class="badge">Agro</span>
+<h3>Dossier Agro</h3>
+<p>Tout le dossier agro, documents et guides pour ton projet.</p>
+<p class="p
