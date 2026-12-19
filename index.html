@@ -43,7 +43,7 @@ footer{text-align:center;padding:20px;color:#777;font-size:13px}
 <p style="text-align:center;font-size:13px">Pas de compte ? <a href="#" onclick="afficherInscription(); return false;">S'inscrire</a></p>
 </div>
 
-<!-- INSCRIPTION - CACHÉ AU DÉBUT -->
+<!-- INSCRIPTION -->
 <div class="card" id="blocInscription" style="display:none">
 <h2>Créer un compte</h2>
 <p>Crée ton compte pour accéder aux formations.</p>
@@ -59,40 +59,74 @@ footer{text-align:center;padding:20px;color:#777;font-size:13px}
 <p style="text-align:center;font-size:13px">Déjà un compte ? <a href="#" onclick="afficherConnexion(); return false;">Se connecter</a></p>
 </div>
 
-<h2>📚 Catalogue des formations</h2>
+<h2>📚 Catalogue des formations - 8 Cours</h2>
 
 <div class="cours">
+
 <div class="card">
-<span class="badge">Débutant</span>
-<h3>Débuter en aviculture</h3>
-<p>Les bases pour réussir ton premier élevage de poulets.</p>
+<span class="badge">Poulet de chair</span>
+<h3>1. Poulets de chair</h3>
+<p>Comment élever les poulets de chair de A à Z, de l'arrivée des poussins jusqu'à la vente.</p>
 <p class="prix">1 000 FCFA</p>
-<button onclick="choisirCours('Débuter en aviculture')">Choisir ce cours</button>
+<button onclick="choisirCours('Poulets de chair')">Choisir ce cours</button>
+</div>
+
+<div class="card">
+<span class="badge">Pondeuses</span>
+<h3>2. Pondeuses</h3>
+<p>Comment avoir beaucoup d'oeufs tous les jours et bien gérer tes pondeuses.</p>
+<p class="prix">1 000 FCFA</p>
+<button onclick="choisirCours('Pondeuses')">Choisir ce cours</button>
+</div>
+
+<div class="card">
+<span class="badge">Dindes</span>
+<h3>3. Dindes</h3>
+<p>Élevage des dindes, santé, alimentation et vente.</p>
+<p class="prix">1 000 FCFA</p>
+<button onclick="choisirCours('Dindes')">Choisir ce cours</button>
+</div>
+
+<div class="card">
+<span class="badge">Pintades</span>
+<h3>4. Pintades</h3>
+<p>Élevage des pintades, facile et rentable, de l'oeuf à la vente.</p>
+<p class="prix">1 000 FCFA</p>
+<button onclick="choisirCours('Pintades')">Choisir ce cours</button>
+</div>
+
+<div class="card">
+<span class="badge">Oies & Canards</span>
+<h3>5. Oies et Canards</h3>
+<p>Élevage des oies et canards, couvaison et alimentation.</p>
+<p class="prix">1 000 FCFA</p>
+<button onclick="choisirCours('Oies et Canards')">Choisir ce cours</button>
+</div>
+
+<div class="card">
+<span class="badge">Poules locales</span>
+<h3>6. Poules locales</h3>
+<p>Élevage des poules locales amélioré pour plus de bénéfices.</p>
+<p class="prix">1 000 FCFA</p>
+<button onclick="choisirCours('Poules locales')">Choisir ce cours</button>
 </div>
 
 <div class="card">
 <span class="badge">Alimentation</span>
-<h3>Alimentation des volailles</h3>
-<p>Formuler tes propres aliments et réduire les coûts.</p>
+<h3>7. Fabrication d'aliment</h3>
+<p>Fabriquer ton propre aliment moins cher et bien nourrir tes volailles.</p>
 <p class="prix">1 000 FCFA</p>
-<button onclick="choisirCours('Alimentation des volailles')">Choisir ce cours</button>
+<button onclick="choisirCours('Fabrication d’aliment')">Choisir ce cours</button>
 </div>
 
 <div class="card">
-<span class="badge">Reproduction</span>
-<h3>Incubation artificielle</h3>
-<p>Maîtrise la couveuse, température et humidité.</p>
+<span class="badge">Business</span>
+<h3>8. Business élevage</h3>
+<p>Comment calculer tes bénéfices, fixer tes prix et bien vendre.</p>
 <p class="prix">1 000 FCFA</p>
-<button onclick="choisirCours('Incubation artificielle')">Choisir ce cours</button>
+<button onclick="choisirCours('Business élevage')">Choisir ce cours</button>
 </div>
 
-<div class="card">
-<span class="badge">Santé</span>
-<h3>Santé et vaccination</h3>
-<p>Protéger tes poussins contre les maladies.</p>
-<p class="prix">1 000 FCFA</p>
-<button onclick="choisirCours('Santé et vaccination')">Choisir ce cours</button>
-</div>
 </div>
 
 <div class="card">
