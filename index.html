@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
@@ -18,6 +18,7 @@ button:hover{background:#146622}
 .cours .card{margin:0}
 .prix{color:#1a7a2e;font-weight:bold;font-size:20px}
 .badge{background:#ffe9b0;padding:4px 10px;border-radius:20px;font-size:12px}
+.paiement{background:#eaf7ec;padding:10px;border-radius:8px;font-size:13px;margin:10px 0}
 footer{text-align:center;padding:20px;color:#777;font-size:13px}
 @media(max-width:600px){.cours{grid-template-columns:1fr}}
 </style>
@@ -27,11 +28,11 @@ footer{text-align:center;padding:20px;color:#777;font-size:13px}
 <header>
 <h1>🐔 Académie Élevage Diallo</h1>
 <p>Apprends l'élevage, gagne ta vie</p>
+<p>💳 Paiement : Wave / Orange Money : 76 567 70 43</p>
 </header>
 
 <div class="container">
 
-<!-- CONNEXION -->
 <div class="card" id="blocConnexion">
 <h2>Bienvenue, ADRAMÉ DIALLO</h2>
 <p>Connectez-vous pour accéder à vos formations.</p>
@@ -43,7 +44,6 @@ footer{text-align:center;padding:20px;color:#777;font-size:13px}
 <p style="text-align:center;font-size:13px">Pas de compte ? <a href="#" onclick="afficherInscription(); return false;">S'inscrire</a></p>
 </div>
 
-<!-- INSCRIPTION -->
 <div class="card" id="blocInscription" style="display:none">
 <h2>Créer un compte</h2>
 <p>Crée ton compte pour accéder aux formations.</p>
@@ -59,106 +59,17 @@ footer{text-align:center;padding:20px;color:#777;font-size:13px}
 <p style="text-align:center;font-size:13px">Déjà un compte ? <a href="#" onclick="afficherConnexion(); return false;">Se connecter</a></p>
 </div>
 
-<h2>📚 Catalogue des formations - 8 Cours</h2>
+<h2>📚 Catalogue des formations</h2>
 
 <div class="cours">
 
 <div class="card">
-<span class="badge">Poulet de chair</span>
-<h3>1. Poulets de chair</h3>
-<p>Comment élever les poulets de chair de A à Z, de l'arrivée des poussins jusqu'à la vente.</p>
+<span class="badge">Volaille</span>
+<h3>Volaille & Bâtiment Volaille</h3>
+<p>Élevage de la volaille et construction du bâtiment, de A à Z.</p>
 <p class="prix">1 000 FCFA</p>
-<button onclick="choisirCours('Poulets de chair')">Choisir ce cours</button>
+<div class="paiement">💳 Wave / OM : <b>76 567 70 43</b><br>Après paiement, envoie la capture sur WhatsApp</div>
+<button onclick="choisirCours('Volaille et Batiment Volaille')">Choisir ce cours</button>
 </div>
 
-<div class="card">
-<span class="badge">Pondeuses</span>
-<h3>2. Pondeuses</h3>
-<p>Comment avoir beaucoup d'oeufs tous les jours et bien gérer tes pondeuses.</p>
-<p class="prix">1 000 FCFA</p>
-<button onclick="choisirCours('Pondeuses')">Choisir ce cours</button>
-</div>
-
-<div class="card">
-<span class="badge">Dindes</span>
-<h3>3. Dindes</h3>
-<p>Élevage des dindes, santé, alimentation et vente.</p>
-<p class="prix">1 000 FCFA</p>
-<button onclick="choisirCours('Dindes')">Choisir ce cours</button>
-</div>
-
-<div class="card">
-<span class="badge">Pintades</span>
-<h3>4. Pintades</h3>
-<p>Élevage des pintades, facile et rentable, de l'oeuf à la vente.</p>
-<p class="prix">1 000 FCFA</p>
-<button onclick="choisirCours('Pintades')">Choisir ce cours</button>
-</div>
-
-<div class="card">
-<span class="badge">Oies & Canards</span>
-<h3>5. Oies et Canards</h3>
-<p>Élevage des oies et canards, couvaison et alimentation.</p>
-<p class="prix">1 000 FCFA</p>
-<button onclick="choisirCours('Oies et Canards')">Choisir ce cours</button>
-</div>
-
-<div class="card">
-<span class="badge">Poules locales</span>
-<h3>6. Poules locales</h3>
-<p>Élevage des poules locales amélioré pour plus de bénéfices.</p>
-<p class="prix">1 000 FCFA</p>
-<button onclick="choisirCours('Poules locales')">Choisir ce cours</button>
-</div>
-
-<div class="card">
-<span class="badge">Alimentation</span>
-<h3>7. Fabrication d'aliment</h3>
-<p>Fabriquer ton propre aliment moins cher et bien nourrir tes volailles.</p>
-<p class="prix">1 000 FCFA</p>
-<button onclick="choisirCours('Fabrication d’aliment')">Choisir ce cours</button>
-</div>
-
-<div class="card">
-<span class="badge">Business</span>
-<h3>8. Business élevage</h3>
-<p>Comment calculer tes bénéfices, fixer tes prix et bien vendre.</p>
-<p class="prix">1 000 FCFA</p>
-<button onclick="choisirCours('Business élevage')">Choisir ce cours</button>
-</div>
-
-</div>
-
-<div class="card">
-<h2>🥚 Service Couvaison</h2>
-<p>Poulet : <b>200 F / œuf</b> - 21 jours</p>
-<p>Dinde : <b>400 F / œuf</b> - 28 jours</p>
-<p>Oie : <b>500 F / œuf</b> - 30 jours</p>
-<button onclick="window.open('https://wa.me/221765677043?text=Bonjour, je veux réserver une couvaison','_blank')">Réserver une couvaison sur WhatsApp</button>
-</div>
-
-</div>
-
-<footer>© 2026 Académie Élevage Diallo - Dakar, Sénégal</footer>
-
-<script>
-function afficherInscription(){
-  document.getElementById('blocConnexion').style.display = 'none';
-  document.getElementById('blocInscription').style.display = 'block';
-}
-function afficherConnexion(){
-  document.getElementById('blocInscription').style.display = 'none';
-  document.getElementById('blocConnexion').style.display = 'block';
-}
-function creerCompte(){
-  alert('Compte créé avec succès ! Tu peux maintenant te connecter.');
-  afficherConnexion();
-}
-function choisirCours(nomCours){
-  var message = "Bonjour Élevage Diallo, je veux acheter la formation : " + nomCours + " (1 000 FCFA). Comment je paie ?";
-  window.open("https://wa.me/221765677043?text=" + encodeURIComponent(message), "_blank");
-}
-</script>
-
-</body>
-</html>
+<div
