@@ -81,4 +81,85 @@ function choisirCours(nomCours){
 afficher();
 </script>
 </body>
-</html>
+</html>â
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formation Gratuite - Académie Élevage Diallo</title>
+<style>body{font-family:Arial;margin:0;background:#f4f8f2}header{background:#25D366;color:#fff;padding:20px;text-align:center}.c{max-width:800px;margin:auto;padding:15px}.card{background:#fff;padding:18px;border-radius:12px;margin:12px 0}button{background:#1a7a2e;color:#fff;border:0;padding:12px;border-radius:8px;width:100%;font-weight:bold;cursor:pointer}.q{margin:12px 0}.q button{background:#eee;color:#222;margin:5px 0;text-align:left}</style>
+</head><body>
+<header><h1>🟢 Formation Gratuite</h1><p>Découverte de l'Aviculture - 4 Chapitres + 20 Quiz</p></header>
+<div class="c">
+
+<div class="card"><h2>Chapitre 1 : Comprendre l'aviculture</h2>
+<p>L'aviculture c'est élever des oiseaux domestiques pour la viande, les œufs ou les poussins. On élève : poulets de chair pour la viande, poules pondeuses pour les œufs, poules reproductrices pour les œufs fécondés. C'est une activité qui rapporte vite si elle est bien gérée. Tu peux commencer petit, avec 20 ou 50 poulets, et grandir après.</p></div>
+
+<div class="card"><h2>Chapitre 2 : Bien choisir ses poussins</h2>
+<p>Un bon poussin doit être vif, yeux ouverts et clairs, duvet sec et propre, il se déplace bien. Achète chez un couvoir ou un fournisseur sérieux. Demande l'âge, l'origine et les vaccins déjà faits. Évite les poussins d'une source inconnue, trop maigres ou qui dorment tout le temps.</p></div>
+
+<div class="card"><h2>Chapitre 3 : Construire un bon poulailler</h2>
+<p>Le poulailler protège contre la pluie, le soleil, les prédateurs et les maladies. Il faut : bonne ventilation, toiture solide, sol facile à nettoyer, protection contre les rats et les chiens, accès facile à l'eau et à l'aliment. Choisis un endroit bien drainé, loin des eaux stagnantes. Au Sénégal, évite la chaleur qui tue les poulets.</p></div>
+
+<div class="card"><h2>Chapitre 4 : Alimentation et eau de base</h2>
+<p>Le poulet a besoin d'énergie (maïs), de protéines (soja, poisson), de minéraux (coquille), de vitamines et surtout d'eau propre en permanence. Nettoie les abreuvoirs chaque jour. En chaleur, le poulet boit beaucoup plus. Ne donne jamais d'aliment moisi. Une bonne alimentation = croissance rapide = plus d'argent.</p></div>
+
+<div class="card"><h2>📝 Quiz Final - 20 Questions</h2><p>Réponds, puis clique sur Voir mon résultat.</p><div id="quiz"></div>
+<button onclick="corriger()">Voir mon résultat</button><p id="res" style="font-weight:bold;text-align:center"></p>
+<p style="text-align:center">Tu as aimé ? La suite est dans la formation payante 👇</p>
+<button onclick="location.href='formation-payante.html'">👉 Passer à la Formation Payante - 6 Chapitres</button>
+</div>
+</div>
+
+<script>
+var Q=[
+["Que signifie l'aviculture ?","L'élevage des oiseaux domestiques","L'élevage des poissons","La culture du maïs",0],
+["Poulet de chair, c'est pour quoi ?","La viande","Le lait","Le miel",0],
+["Poule pondeuse, c'est pour quoi ?","Les œufs","La viande","La laine",0],
+["Un bon poussin doit être ?","Vif et réactif","Endormi tout le temps","Très maigre",0],
+["Où acheter ses poussins ?","Chez un fournisseur sérieux","N'importe où","Sans vérifier",0],
+["Le poulailler protège contre quoi ?","Pluie, soleil, prédateurs","Rien","Seulement le vent",0],
+["Pourquoi ventiler le poulailler ?","Renouveler l'air et éviter la chaleur","Pour salir","Pour mouiller",0],
+["Quel ingrédient donne de l'énergie ?","Le maïs","Le sable","L'eau sale",0],
+["Pourquoi les protéines sont importantes ?","Pour la croissance","Pour nettoyer","Pour décorer",0],
+["Combien de fois donner de l'eau ?","En permanence, eau propre","1 fois par semaine","Jamais",0],
+["Que faire avant l'arrivée des poussins ?","Nettoyer et préparer le bâtiment","Laisser les déchets","Fermer tout",0],
+["Que faire si un poulet est malade ?","L'isoler et appeler vétérinaire","Le mélanger aux autres","L'ignorer",0],
+["Pourquoi nettoyer les abreuvoirs ?","Éviter les maladies","Pour salir","Pour décorer",0],
+["Pourquoi tenir un cahier d'élevage ?","Suivre dépenses et résultats","Pour décorer","Pour rien",0],
+["Comment calculer le bénéfice ?","Recettes - Dépenses","Recettes + Dépenses","Recettes x Dépenses",0],
+["Quelle race est pour les œufs ?","Pondeuse","Poulet de chair","Canard",0],
+["Quelle est la durée de gestation ?","Pas pour poulet, c'est incubation 21 jours","30 jours","1 jour",0],
+["En période de chaleur, il faut ?","Plus d'eau","Moins d'eau","Pas d'eau",0],
+["Bonne règle avant de commencer ?","Préparer bâtiment, budget, hygiène","Acheter sans préparation","Ne jamais surveiller",0],
+["Académie Élevage Diallo, c'est quoi ?","Apprendre, pratiquer et réussir","Seulement vendre","Rien",0],
+];
+var h="";
+Q.forEach(function(q,i){
+h+='<div class="q"><b>'+(i+1)+'. '+q[0]+'</b><br>';
+for(var j=1;j<=3;j++){h+='<button onclick="this.style.background=\'#c8e6c9\';this.parentElement.dataset.choix='+(j-1)+'">'+q[j]+'</button><br>';}
+h+='</div>';});
+document.getElementById('quiz').innerHTML=h;
+function corriger(){var s=0;document.querySelectorAll('.q').forEach(function(el,i){if(el.dataset.choix==Q[i][4])s++;});document.getElementById('res').innerText="Ton score : "+s+" / 20. "+(s>=15?"Excellent ! Passe à la formation payante 👏":s>=10?"Bien, continue !":"Relis les chapitres et réessaie.");}
+</script>
+</body></html>
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formation Payante - Académie Élevage Diallo</title>
+<style>body{font-family:Arial;margin:0;background:#fff8e1}header{background:#ff9800;color:#fff;padding:20px;text-align:center}.c{max-width:800px;margin:auto;padding:15px}.card{background:#fff;padding:18px;border-radius:12px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.1)}button{background:#25D366;color:#fff;border:0;padding:14px;border-radius:8px;width:100%;font-weight:bold;cursor:pointer;font-size:16px}.lock{filter:blur(3px)}</style>
+</head><body>
+<header><h1>🔴 Formation Payante Premium</h1><p>6 Chapitres Complets - Débloque après paiement</p></header>
+<div class="c">
+<div class="card"><h2>Chapitre 1 : Fabrication d'aliment</h2><p class="lock">Formules complètes poulet de chair, pondeuse, comment mélanger, économiser 50%...</p><p>🔒 Contenu bloqué - Paie pour débloquer</p></div>
+<div class="card"><h2>Chapitre 2 : Santé, Hygiène et Vaccination</h2><p class="lock">Calendrier vaccination Newcastle, Gumboro, maladies, comment soigner...</p><p>🔒 Contenu bloqué</p></div>
+<div class="card"><h2>Chapitre 3 : Reproduction et Incubation</h2><p class="lock">Couveuse, température, humidité, 21 jours, erreurs à éviter...</p><p>🔒 Contenu bloqué</p></div>
+<div class="card"><h2>Chapitre 4 : Gestion et Rentabilité</h2><p class="lock">Cahier d'élevage, calcul dépenses, recettes, bénéfice...</p><p>🔒 Contenu bloqué</p></div>
+<div class="card"><h2>Chapitre 5 : Dossier Projet pour Financement</h2><p class="lock">Comment présenter ton projet pour avoir un financement...</p><p>🔒 Contenu bloqué</p></div>
+<div class="card"><h2>Chapitre 6 : Techniques Pro pour Réussir</h2><p class="lock">Secrets des grands éleveurs, comment vendre vite...</p><p>🔒 Contenu bloqué</p></div>
+
+<div class="card" style="text-align:center">
+<h2>Comment débloquer ?</h2>
+<p>1. Paie sur <b>Wave / Orange Money : 76 567 70 43</b><br>2. Envoie la capture sur WhatsApp<br>3. On t'envoie le code de déblocage</p>
+<button onclick="window.open('https://wa.me/221765677043?text=Bonjour, je veux débloquer la Formation Payante 6 Chapitres','_blank')">💬 Payer et Débloquer sur WhatsApp</button>
+<br><br><button onclick="location.href='formation-gratuite.html'" style="background:#1a7a2e">← Retour à la Gratuite</button>
+</div>
+</div>
+</body></html>
