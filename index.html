@@ -6,411 +6,233 @@
 <title>Académie Élevage Diallo</title>
 
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f3f7f2;
-  color:#26332a;
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f6f3;
+  color: #222;
 }
-header{
-  background:#176b39;
-  color:white;
-  text-align:center;
-  padding:25px 12px;
+header {
+  background: #176b35;
+  color: white;
+  text-align: center;
+  padding: 25px 12px;
 }
-header h1{margin:0;font-size:25px}
-header p{margin-bottom:0}
-.container{max-width:950px;margin:auto;padding:15px}
-h2{color:#176b39}
-.intro{
-  background:white;
-  padding:18px;
-  border-radius:12px;
-  margin-bottom:20px;
+header h1 { margin: 0 0 10px; }
+main { padding: 15px; max-width: 900px; margin: auto; }
+h2 { color: #176b35; }
+.carte {
+  background: white;
+  padding: 16px;
+  margin: 14px 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 7px #0001;
 }
-.course{
-  background:white;
-  border-radius:12px;
-  padding:18px;
-  margin-bottom:15px;
-  box-shadow:0 2px 7px #00000012;
+button {
+  background: #176b35;
+  color: white;
+  border: 0;
+  padding: 12px 16px;
+  border-radius: 7px;
+  cursor: pointer;
+  margin: 5px 0;
 }
-.course h3{margin-top:0;color:#176b39}
-.badge{
-  display:inline-block;
-  padding:5px 9px;
-  border-radius:20px;
-  font-size:12px;
-  font-weight:bold;
+.paye { border-left: 5px solid #e5a000; }
+.gratuit { border-left: 5px solid #176b35; }
+.verrou { color: #a45c00; font-weight: bold; }
+.chapitre {
+  background: #f0f5f0;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 7px;
 }
-.free{background:#d9f5df;color:#176b39}
-.paid{background:#fff0c9;color:#8a5700}
-button,.whatsapp{
-  border:0;
-  padding:11px 15px;
-  border-radius:7px;
-  cursor:pointer;
-  background:#176b39;
-  color:white;
-  font-weight:bold;
-  text-decoration:none;
-  display:inline-block;
-  margin-top:8px;
+.option {
+  display: block;
+  margin: 8px 0;
 }
-.whatsapp{background:#159447}
-.lesson{
-  background:#f3f7f2;
-  padding:12px;
-  border-radius:8px;
-  margin:10px 0;
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #176b35;
+  color: white;
 }
-.quiz{
-  background:#edf5ff;
-  padding:12px;
-  border-radius:8px;
-  margin-top:15px;
-}
-.answer{
-  display:block;
-  margin:8px 0;
-}
-footer{
-  text-align:center;
-  background:#176b39;
-  color:white;
-  padding:20px;
-  margin-top:25px;
-}
-.hidden{display:none}
 </style>
 </head>
 
 <body>
 
 <header>
-  <h1>🐓 Académie Élevage Diallo</h1>
-  <p>Apprends l'élevage, développe tes compétences</p>
-  <p>Formations gratuites et payantes</p>
+  <h1>ACADÉMIE ÉLEVAGE DIALLO</h1>
+  <p>Apprends l'élevage, développe tes compétences.</p>
+  <p>Formations agricoles et élevage</p>
 </header>
 
-<div class="container">
-
-<div class="intro">
-  <h2>Bienvenue à l'Académie</h2>
-  <p>
-    Découvre nos formations en aviculture et en élevage.
-    Apprends à améliorer tes connaissances grâce aux leçons
-    et aux exercices pratiques.
-  </p>
-</div>
+<main>
 
 <h2>📗 Formations gratuites</h2>
-<div id="freeCourses"></div>
+<div id="gratuites"></div>
 
-<h2>📕 Formations payantes</h2>
-<p>Prix des formations : 1 000 FCFA chacune.</p>
-<div id="paidCourses"></div>
+<h2>🔒 Formations payantes</h2>
+<div id="payantes"></div>
 
-</div>
+<section id="contenu" class="carte" hidden>
+  <h2 id="titreCours"></h2>
+  <div id="chapitres"></div>
+  <h3>Quiz de formation</h3>
+  <div id="quiz"></div>
+</section>
+
+</main>
 
 <footer>
-  <strong>ÉLEVAGE DIALLO</strong>
-  <p>Agriculture et élevage</p>
+  <p>© Académie Élevage Diallo</p>
   <p>WhatsApp : +221 76 567 70 43</p>
 </footer>
 
 <script>
+const WHATSAPP = "221765677043";
 
-const whatsapp = "221765677043";
-
-const formations = [
-
-{
- titre:"Initiation à l'aviculture",
- type:"gratuit",
- description:"Découvrir les bases de l'élevage des volailles.",
- lecons:[
-  ["Chapitre 1 : Introduction",
-   "L'aviculture est l'élevage des oiseaux domestiques, notamment les poulets, les canards, les dindes et les pintades."],
-  ["Chapitre 2 : Choisir ses volailles",
-   "Le choix dépend de l'objectif : production de viande, production d'œufs ou élevage d'ornement."],
-  ["Chapitre 3 : Le logement",
-   "Le poulailler doit être propre, sec, aéré et suffisamment spacieux pour les animaux."]
- ],
- question:"Quel est l'objectif de l'aviculture ?",
- choix:["Élever des volailles","Cultiver du riz","Élever des poissons"],
- bonne:0
-},
-
-{
- titre:"Hygiène et nettoyage du poulailler",
- type:"gratuit",
- description:"Apprendre à maintenir un environnement propre.",
- lecons:[
-  ["Chapitre 1 : Importance de l'hygiène",
-   "Un poulailler propre contribue à limiter la propagation des microbes et des parasites."],
-  ["Chapitre 2 : Nettoyage régulier",
-   "Retirer les fientes et les déchets, nettoyer les mangeoires et les abreuvoirs et remplacer la litière humide."],
-  ["Chapitre 3 : Désinfection",
-   "Nettoyer les surfaces avant d'utiliser un désinfectant adapté, en respectant les instructions du fabricant."]
- ],
- question:"Que faut-il faire avec une litière humide ?",
- choix:["La conserver","La remplacer","Ajouter de l'eau"],
- bonne:1
-},
-
-{
- titre:"Alimentation des volailles",
- type:"gratuit",
- description:"Comprendre les besoins alimentaires des volailles.",
- lecons:[
-  ["Chapitre 1 : Les besoins alimentaires",
-   "Les volailles ont besoin d'énergie, de protéines, de vitamines, de minéraux et d'eau propre."],
-  ["Chapitre 2 : Les aliments",
-   "Les matières premières peuvent comprendre le maïs, le soja et d'autres ingrédients adaptés à la formulation."],
-  ["Chapitre 3 : L'eau",
-   "L'eau propre doit être disponible en permanence. Les abreuvoirs doivent être nettoyés régulièrement."]
- ],
- question:"Quel élément doit être disponible en permanence ?",
- choix:["L'eau propre","Le sable uniquement","Le charbon"],
- bonne:0
-},
-
-{
- titre:"Prévention des maladies aviaires",
- type:"gratuit",
- description:"Découvrir les bonnes pratiques de prévention.",
- lecons:[
-  ["Chapitre 1 : Observation",
-   "Observer chaque jour l'appétit, l'activité, la respiration et le comportement des volailles."],
-  ["Chapitre 2 : Biosécurité",
-   "Limiter les visites inutiles, nettoyer les équipements et éviter les contacts avec des oiseaux inconnus."],
-  ["Chapitre 3 : Vaccination",
-   "Un programme vaccinal doit être adapté aux maladies présentes dans la région et conseillé par un professionnel."]
- ],
- question:"Pourquoi observer les volailles chaque jour ?",
- choix:["Pour détecter rapidement les anomalies","Pour les déranger","Pour éviter de les nourrir"],
- bonne:0
-},
-
-{
- titre:"Maladies aviaires et traitements",
- type:"payant",
- description:"Formation approfondie sur les principales maladies des volailles.",
- lecons:[
-  ["Chapitre 1 : Reconnaître les maladies",
-   "Étude des signes d'alerte et des principales maladies aviaires."],
-  ["Chapitre 2 : Maladies virales",
-   "Comprendre les maladies virales comme Newcastle et Gumboro, leur prévention et l'importance de la vaccination."],
-  ["Chapitre 3 : Maladies bactériennes et parasitaires",
-   "Découvrir les infections bactériennes et les maladies parasitaires, notamment la coccidiose."],
-  ["Chapitre 4 : Traitements",
-   "Comprendre le rôle du vétérinaire, le diagnostic, les traitements adaptés et le bon usage des médicaments."],
-  ["Chapitre 5 : Prévention",
-   "Mettre en place un programme d'hygiène, de biosécurité et de suivi sanitaire."]
- ],
- question:"Qui doit confirmer le diagnostic et le traitement d'une maladie ?",
- choix:["Un vétérinaire","Un vendeur au hasard","Un voisin"],
- bonne:0
-},
-
-{
- titre:"Réussir l'incubation artificielle",
- type:"payant",
- description:"Apprendre les principes de l'incubation des œufs.",
- lecons:[
-  ["Chapitre 1 : Choix des œufs",
-   "Sélectionner des œufs propres, non fissurés et de forme normale."],
-  ["Chapitre 2 : Préparation de l'incubateur",
-   "Vérifier le fonctionnement de l'appareil, le thermomètre et le système d'humidité."],
-  ["Chapitre 3 : Suivi de l'incubation",
-   "Contrôler régulièrement la température, l'humidité et le retournement selon les recommandations de l'appareil."],
-  ["Chapitre 4 : Éclosion",
-   "Préparer une zone propre et adaptée pour accueillir les poussins après leur naissance."]
- ],
- question:"Que faut-il vérifier avant de commencer une incubation ?",
- choix:["Le fonctionnement de l'incubateur","La couleur du bâtiment","La taille des mangeoires"],
- bonne:0
-},
-
-{
- titre:"Élevage des canards",
- type:"payant",
- description:"Découvrir les techniques d'élevage des canards.",
- lecons:[
-  ["Chapitre 1 : Choix des canetons",
-   "Choisir des canetons actifs, propres et provenant d'un élevage fiable."],
-  ["Chapitre 2 : Logement",
-   "Prévoir un abri sec, bien ventilé et protégé des prédateurs."],
-  ["Chapitre 3 : Alimentation",
-   "Fournir un aliment équilibré adapté à l'âge et au stade de développement."],
-  ["Chapitre 4 : Santé",
-   "Maintenir une bonne hygiène et surveiller régulièrement les animaux."]
- ],
- question:"Comment doit être l'abri des canards ?",
- choix:["Humide","Sec et protégé","Sans ventilation"],
- bonne:1
-},
-
-{
- titre:"Élevage des oies",
- type:"payant",
- description:"Apprendre les bases de la conduite d'un élevage d'oies.",
- lecons:[
-  ["Chapitre 1 : Présentation des oies",
-   "Découvrir les différentes races et les objectifs de production."],
-  ["Chapitre 2 : Habitat",
-   "Prévoir un espace sécurisé, un abri et un accès à une eau propre."],
-  ["Chapitre 3 : Nutrition",
-   "Adapter l'alimentation à l'âge, à la croissance et aux besoins des animaux."],
-  ["Chapitre 4 : Reproduction",
-   "Comprendre la sélection des reproducteurs et le suivi des œufs."]
- ],
- question:"Quel élément est indispensable à l'élevage des oies ?",
- choix:["Un abri sécurisé","Un espace sans eau","Un logement fermé sans air"],
- bonne:0
-},
-
-{
- titre:"Fabrication d'aliments pour volailles",
- type:"payant",
- description:"Comprendre les matières premières et la formulation alimentaire.",
- lecons:[
-  ["Chapitre 1 : Matières premières",
-   "Découvrir les céréales, les sources de protéines et les compléments minéraux."],
-  ["Chapitre 2 : Besoins nutritionnels",
-   "Les besoins varient selon l'espèce, l'âge et l'objectif de production."],
-  ["Chapitre 3 : Formulation",
-   "Une ration doit être équilibrée. Une formulation précise nécessite des valeurs nutritionnelles fiables."],
-  ["Chapitre 4 : Conservation",
-   "Conserver les matières premières dans un endroit sec, propre et protégé des nuisibles."]
- ],
- question:"Pourquoi faut-il équilibrer une ration ?",
- choix:["Pour répondre aux besoins nutritionnels","Pour changer la couleur des volailles","Pour supprimer l'eau"],
- bonne:0
-}
-
+const formationsGratuites = [
+  {
+    nom: "Initiation à l'aviculture",
+    chapitres: [
+      "Introduction à l'aviculture",
+      "Les différentes races de volailles",
+      "Choisir ses poussins",
+      "Construire un poulailler",
+      "Préparer le bâtiment",
+      "Alimentation des volailles",
+      "Abreuvement",
+      "Hygiène et entretien",
+      "Prévention des maladies",
+      "Gestion et rentabilité"
+    ]
+  },
+  {
+    nom: "Hygiène et nettoyage du poulailler",
+    chapitres: [
+      "Importance de l'hygiène",
+      "Nettoyage du bâtiment",
+      "Désinfection",
+      "Gestion de la litière",
+      "Nettoyage des mangeoires",
+      "Nettoyage des abreuvoirs",
+      "Gestion des déchets",
+      "Lutte contre les nuisibles",
+      "Vide sanitaire",
+      "Programme d'entretien"
+    ]
+  },
+  {
+    nom: "Alimentation des volailles",
+    chapitres: [
+      "Bases de l'alimentation",
+      "Besoins nutritionnels",
+      "Les céréales",
+      "Les sources de protéines",
+      "Les minéraux et vitamines",
+      "Alimentation des poussins",
+      "Alimentation des poulets",
+      "Alimentation des pondeuses",
+      "Conservation des aliments",
+      "Gestion du coût alimentaire"
+    ]
+  },
+  {
+    nom: "Prévention des maladies aviaires",
+    chapitres: [
+      "Comprendre les maladies aviaires",
+      "Reconnaître les signes d'alerte",
+      "Maladies virales",
+      "Maladies bactériennes",
+      "Maladies parasitaires",
+      "Hygiène préventive",
+      "Vaccination",
+      "Biosécurité",
+      "Isolement des volailles malades",
+      "Quand contacter un vétérinaire"
+    ]
+  }
 ];
 
-function afficherCours(){
+const formationsPayantes = [
+  "Maladies aviaires et traitements",
+  "Réussir l'incubation artificielle",
+  "Élevage des canards",
+  "Élevage des oies",
+  "Fabrication d'aliments pour volailles"
+];
 
- const gratuits = document.getElementById("freeCourses");
- const payants = document.getElementById("paidCourses");
+function afficherGratuites() {
+  const zone = document.getElementById("gratuites");
 
- gratuits.innerHTML="";
- payants.innerHTML="";
-
- formations.forEach((f,index)=>{
-
-  const estGratuit = f.type==="gratuit";
-
-  let html = `
-  <div class="course">
-    <span class="badge ${estGratuit?'free':'paid'}">
-      ${estGratuit?'GRATUIT':'PAYANT - 1 000 FCFA'}
-    </span>
-    <h3>${f.titre}</h3>
-    <p>${f.description}</p>
-    <button onclick="ouvrirCours(${index})">
-      ${estGratuit?'Commencer le cours':'Voir la présentation'}
-    </button>
-    <div id="contenu${index}" class="hidden"></div>
-  </div>`;
-
-  if(estGratuit){
-    gratuits.innerHTML += html;
-  }else{
-    payants.innerHTML += html;
-  }
-
- });
-
+  formationsGratuites.forEach((f, index) => {
+    zone.innerHTML += `
+      <div class="carte gratuit">
+        <h3>${f.nom}</h3>
+        <p>Formation gratuite – 10 chapitres et 15 quiz prévus.</p>
+        <button onclick="ouvrirFormation(${index})">
+          Commencer la formation
+        </button>
+      </div>`;
+  });
 }
 
-function ouvrirCours(index){
+function afficherPayantes() {
+  const zone = document.getElementById("payantes");
 
- const f=formations[index];
- const zone=document.getElementById("contenu"+index);
+  formationsPayantes.forEach(nom => {
+    zone.innerHTML += `
+      <div class="carte paye">
+        <h3>${nom}</h3>
+        <p>Prix : 1 000 FCFA</p>
+        <p class="verrou">🔒 Accès après validation du paiement</p>
+        <button onclick="demanderAcces('${nom}')">
+          Demander l'accès
+        </button>
+      </div>`;
+  });
+}
 
- if(zone.classList.contains("hidden")){
+function demanderAcces(nom) {
+  const message =
+    "Bonjour Académie Élevage Diallo. Je souhaite acheter la formation : "
+    + nom + " au prix de 1 000 FCFA. Comment procéder au paiement ?";
 
-  let contenu="";
+  window.open(
+    "https://wa.me/" + WHATSAPP + "?text=" +
+    encodeURIComponent(message),
+    "_blank"
+  );
+}
 
-  f.lecons.forEach(lecon=>{
-   contenu+=`
-   <div class="lesson">
-     <h4>${lecon[0]}</h4>
-     <p>${lecon[1]}</p>
-   </div>`;
+function ouvrirFormation(index) {
+  const f = formationsGratuites[index];
+
+  document.getElementById("contenu").hidden = false;
+  document.getElementById("titreCours").textContent = f.nom;
+
+  const zone = document.getElementById("chapitres");
+  zone.innerHTML = "";
+
+  f.chapitres.forEach((chapitre, i) => {
+    zone.innerHTML += `
+      <div class="chapitre">
+        <strong>Chapitre ${i + 1} : ${chapitre}</strong>
+        <p>Le contenu détaillé de ce chapitre sera intégré dans la formation.</p>
+      </div>`;
   });
 
-  if(f.type==="gratuit"){
+  document.getElementById("quiz").innerHTML =
+    "<p>Les 15 questions du quiz seront ajoutées avec les leçons détaillées.</p>";
 
-   contenu+=`
-   <div class="quiz">
-    <h4>📝 Quiz de formation</h4>
-    <p>${f.question}</p>
-    ${f.choix.map((c,i)=>`
-      <label class="answer">
-       <input type="radio" name="quiz${index}" value="${i}">
-       ${c}
-      </label>
-    `).join("")}
-    <button onclick="verifierQuiz(${index})">Vérifier ma réponse</button>
-    <p id="resultat${index}"></p>
-   </div>`;
-
-  }else{
-
-   const message=encodeURIComponent(
-    "Bonjour Académie Élevage Diallo. Je souhaite commander la formation : "+f.titre+" au prix de 1 000 FCFA."
-   );
-
-   contenu+=`
-   <div class="lesson">
-    <h4>Accéder à la formation complète</h4>
-    <p>Pour commander cette formation et recevoir le contenu complet, contacte notre équipe sur WhatsApp.</p>
-    <a class="whatsapp" target="_blank"
-       href="https://wa.me/${whatsapp}?text=${message}">
-       Commander sur WhatsApp
-    </a>
-   </div>`;
-
-  }
-
-  zone.innerHTML=contenu;
-  zone.classList.remove("hidden");
-
- }else{
-  zone.classList.add("hidden");
- }
-
+  document.getElementById("contenu").scrollIntoView({
+    behavior: "smooth"
+  });
 }
 
-function verifierQuiz(index){
-
- const reponse=document.querySelector(
-  'input[name="quiz'+index+'"]:checked'
- );
-
- const resultat=document.getElementById("resultat"+index);
-
- if(!reponse){
-  resultat.innerHTML="Choisis une réponse.";
-  return;
- }
-
- if(Number(reponse.value)===formations[index].bonne){
-  resultat.innerHTML="✅ Bonne réponse ! Bravo.";
- }else{
-  resultat.innerHTML="❌ Ce n'est pas la bonne réponse. Relis la leçon et réessaie.";
- }
-
-}
-
-afficherCours();
-
+afficherGratuites();
+afficherPayantes();
 </script>
 
 </body>
