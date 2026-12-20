@@ -4,102 +4,414 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Académie Élevage Diallo</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1a7a2e">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Élevage Diallo">
-<link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/616/616408.png">
+
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#f4f8f2;color:#222}
-header{background:#1a7a2e;color:#fff;padding:20px;text-align:center}
-header h1{margin:0;font-size:26px}
-header p{margin:5px 0 0}
-.container{max-width:900px;margin:auto;padding:15px}
-.card{background:#fff;border-radius:12px;padding:20px;margin:15px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
-button{background:#1a7a2e;color:#fff;border:none;padding:12px 18px;border-radius:8px;cursor:pointer;font-weight:bold;width:100%}
-button:hover{background:#146622}
-.btn-blanc{background:#fff;color:#1a7a2e;border:2px solid #1a7a2e}
-.btn-pdf{background:#ff9800}
-.btn-install{background:#ff9800;margin-top:10px}
-.cours{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.cours .card{margin:0}
-.prix{color:#1a7a2e;font-weight:bold;font-size:20px}
-.badge{background:#ffe9b0;padding:4px 10px;border-radius:20px;font-size:12px}
-.paiement{background:#eaf7ec;padding:10px;border-radius:8px;font-size:13px;margin:10px 0}
-footer{text-align:center;padding:20px;color:#777;font-size:13px}
-@media(max-width:600px){.cours{grid-template-columns:1fr}}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f7f2;
+  color:#26332a;
+}
+header{
+  background:#176b39;
+  color:white;
+  text-align:center;
+  padding:25px 12px;
+}
+header h1{margin:0;font-size:25px}
+header p{margin-bottom:0}
+.container{max-width:950px;margin:auto;padding:15px}
+h2{color:#176b39}
+.intro{
+  background:white;
+  padding:18px;
+  border-radius:12px;
+  margin-bottom:20px;
+}
+.course{
+  background:white;
+  border-radius:12px;
+  padding:18px;
+  margin-bottom:15px;
+  box-shadow:0 2px 7px #00000012;
+}
+.course h3{margin-top:0;color:#176b39}
+.badge{
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+}
+.free{background:#d9f5df;color:#176b39}
+.paid{background:#fff0c9;color:#8a5700}
+button,.whatsapp{
+  border:0;
+  padding:11px 15px;
+  border-radius:7px;
+  cursor:pointer;
+  background:#176b39;
+  color:white;
+  font-weight:bold;
+  text-decoration:none;
+  display:inline-block;
+  margin-top:8px;
+}
+.whatsapp{background:#159447}
+.lesson{
+  background:#f3f7f2;
+  padding:12px;
+  border-radius:8px;
+  margin:10px 0;
+}
+.quiz{
+  background:#edf5ff;
+  padding:12px;
+  border-radius:8px;
+  margin-top:15px;
+}
+.answer{
+  display:block;
+  margin:8px 0;
+}
+footer{
+  text-align:center;
+  background:#176b39;
+  color:white;
+  padding:20px;
+  margin-top:25px;
+}
+.hidden{display:none}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>🐔 Académie Élevage Diallo</h1>
-<p>Apprends l'élevage, gagne ta vie</p>
-<p>💳 Paiement : Wave / Orange Money : 76 567 70 43</p>
-<button class="btn-install" id="btnInstall" style="display:none" onclick="installerApp()">📱 Installer l'application</button>
+  <h1>🐓 Académie Élevage Diallo</h1>
+  <p>Apprends l'élevage, développe tes compétences</p>
+  <p>Formations gratuites et payantes</p>
 </header>
+
 <div class="container">
-<div class="card">
-<h2>Bienvenue, ADRAMÉ DIALLO</h2>
-<p>Pas obligatoire : tu peux commander sans compte.</p>
-<button class="btn-blanc" onclick="document.getElementById('catalogue').scrollIntoView({behavior:'smooth'})">👉 Voir les cours sans créer de compte</button>
+
+<div class="intro">
+  <h2>Bienvenue à l'Académie</h2>
+  <p>
+    Découvre nos formations en aviculture et en élevage.
+    Apprends à améliorer tes connaissances grâce aux leçons
+    et aux exercices pratiques.
+  </p>
 </div>
-<h2 id="catalogue">📚 Catalogue des formations - Commande direct sur WhatsApp</h2>
-<p style="text-align:center">👉 Clique sur <b>Choisir ce cours</b>, ça ouvre WhatsApp direct, sans compte.</p>
-<div class="cours" id="listeCours"></div>
-<div class="card">
-<h2>🥚 Service Couvaison</h2>
-<p>Poulet : <b>200 F / œuf</b> - 21 jours</p>
-<p>Dinde : <b>400 F / œuf</b> - 28 jours</p>
-<p>Oie : <b>500 F / œuf</b> - 30 jours</p>
-<p>💳 Paiement Couvaison aussi sur Wave / OM : <b>76 567 70 43</b></p>
-<button onclick="window.open('https://wa.me/221765677043?text=Bonjour, je veux réserver une couvaison','_blank')">Réserver une couvaison sur WhatsApp</button>
+
+<h2>📗 Formations gratuites</h2>
+<div id="freeCourses"></div>
+
+<h2>📕 Formations payantes</h2>
+<p>Prix des formations : 1 000 FCFA chacune.</p>
+<div id="paidCourses"></div>
+
 </div>
-</div>
-<footer>© 2026 Académie Élevage Diallo - Dakar, Sénégal</footer>
+
+<footer>
+  <strong>ÉLEVAGE DIALLO</strong>
+  <p>Agriculture et élevage</p>
+  <p>WhatsApp : +221 76 567 70 43</p>
+</footer>
+
 <script>
-var coursDefaut = [
-{titre:"Volaille & Bâtiment Volaille",desc:"Élevage de la volaille et construction du bâtiment, de A à Z.",prix:1000,badge:"Volaille",pdf:""},
-{titre:"Porcs - Élevage et Technique",desc:"Élevage et technique du porc, alimentation, santé et vente.",prix:1000,badge:"Porcs",pdf:""},
-{titre:"Aliment - Apprendre",desc:"Apprendre à fabriquer ton aliment, moins cher et plus efficace.",prix:1000,badge:"Aliment",pdf:""},
-{titre:"Produit Bio & Soins Biologiques",desc:"Traitement et soins biologiques, produits bio pour ton élevage.",prix:1000,badge:"Bio",pdf:""},
-{titre:"Tomate Conserve",desc:"Conservation de la tomate et transformation, pour ne plus perdre.",prix:1000,badge:"Tomate",pdf:""},
-{titre:"Plantes et Médecine",desc:"Les plantes qui soignent tes animaux et tes plantes.",prix:1000,badge:"Plantes",pdf:""},
-{titre:"Probiotique",desc:"La probiotique pour des animaux en bonne santé.",prix:1000,badge:"Santé",pdf:""},
-{titre:"Antibiotique en Élevage",desc:"Bien utiliser les antibiotiques en élevage, quand et comment.",prix:1000,badge:"Santé",pdf:""},
-{titre:"Soja - Lait Fabrication",desc:"Fabrication du lait de soja et transformation du soja.",prix:1000,badge:"Transformation",pdf:""},
-{titre:"Voix du Paysan - Agro Élevage",desc:"La voix du paysan, agro et élevage pour réussir au village.",prix:1000,badge:"Agro",pdf:""},
-{titre:"Dossier Agro",desc:"Tout le dossier agro, documents et guides pour ton projet.",prix:1000,badge:"Agro",pdf:""},
-{titre:"Vidéos Élevage & Agronomique",desc:"Vidéos pour mieux observer et apprendre l'élevage et l'agronomie.",prix:1000,badge:"Vidéos",pdf:""}
+
+const whatsapp = "221765677043";
+
+const formations = [
+
+{
+ titre:"Initiation à l'aviculture",
+ type:"gratuit",
+ description:"Découvrir les bases de l'élevage des volailles.",
+ lecons:[
+  ["Chapitre 1 : Introduction",
+   "L'aviculture est l'élevage des oiseaux domestiques, notamment les poulets, les canards, les dindes et les pintades."],
+  ["Chapitre 2 : Choisir ses volailles",
+   "Le choix dépend de l'objectif : production de viande, production d'œufs ou élevage d'ornement."],
+  ["Chapitre 3 : Le logement",
+   "Le poulailler doit être propre, sec, aéré et suffisamment spacieux pour les animaux."]
+ ],
+ question:"Quel est l'objectif de l'aviculture ?",
+ choix:["Élever des volailles","Cultiver du riz","Élever des poissons"],
+ bonne:0
+},
+
+{
+ titre:"Hygiène et nettoyage du poulailler",
+ type:"gratuit",
+ description:"Apprendre à maintenir un environnement propre.",
+ lecons:[
+  ["Chapitre 1 : Importance de l'hygiène",
+   "Un poulailler propre contribue à limiter la propagation des microbes et des parasites."],
+  ["Chapitre 2 : Nettoyage régulier",
+   "Retirer les fientes et les déchets, nettoyer les mangeoires et les abreuvoirs et remplacer la litière humide."],
+  ["Chapitre 3 : Désinfection",
+   "Nettoyer les surfaces avant d'utiliser un désinfectant adapté, en respectant les instructions du fabricant."]
+ ],
+ question:"Que faut-il faire avec une litière humide ?",
+ choix:["La conserver","La remplacer","Ajouter de l'eau"],
+ bonne:1
+},
+
+{
+ titre:"Alimentation des volailles",
+ type:"gratuit",
+ description:"Comprendre les besoins alimentaires des volailles.",
+ lecons:[
+  ["Chapitre 1 : Les besoins alimentaires",
+   "Les volailles ont besoin d'énergie, de protéines, de vitamines, de minéraux et d'eau propre."],
+  ["Chapitre 2 : Les aliments",
+   "Les matières premières peuvent comprendre le maïs, le soja et d'autres ingrédients adaptés à la formulation."],
+  ["Chapitre 3 : L'eau",
+   "L'eau propre doit être disponible en permanence. Les abreuvoirs doivent être nettoyés régulièrement."]
+ ],
+ question:"Quel élément doit être disponible en permanence ?",
+ choix:["L'eau propre","Le sable uniquement","Le charbon"],
+ bonne:0
+},
+
+{
+ titre:"Prévention des maladies aviaires",
+ type:"gratuit",
+ description:"Découvrir les bonnes pratiques de prévention.",
+ lecons:[
+  ["Chapitre 1 : Observation",
+   "Observer chaque jour l'appétit, l'activité, la respiration et le comportement des volailles."],
+  ["Chapitre 2 : Biosécurité",
+   "Limiter les visites inutiles, nettoyer les équipements et éviter les contacts avec des oiseaux inconnus."],
+  ["Chapitre 3 : Vaccination",
+   "Un programme vaccinal doit être adapté aux maladies présentes dans la région et conseillé par un professionnel."]
+ ],
+ question:"Pourquoi observer les volailles chaque jour ?",
+ choix:["Pour détecter rapidement les anomalies","Pour les déranger","Pour éviter de les nourrir"],
+ bonne:0
+},
+
+{
+ titre:"Maladies aviaires et traitements",
+ type:"payant",
+ description:"Formation approfondie sur les principales maladies des volailles.",
+ lecons:[
+  ["Chapitre 1 : Reconnaître les maladies",
+   "Étude des signes d'alerte et des principales maladies aviaires."],
+  ["Chapitre 2 : Maladies virales",
+   "Comprendre les maladies virales comme Newcastle et Gumboro, leur prévention et l'importance de la vaccination."],
+  ["Chapitre 3 : Maladies bactériennes et parasitaires",
+   "Découvrir les infections bactériennes et les maladies parasitaires, notamment la coccidiose."],
+  ["Chapitre 4 : Traitements",
+   "Comprendre le rôle du vétérinaire, le diagnostic, les traitements adaptés et le bon usage des médicaments."],
+  ["Chapitre 5 : Prévention",
+   "Mettre en place un programme d'hygiène, de biosécurité et de suivi sanitaire."]
+ ],
+ question:"Qui doit confirmer le diagnostic et le traitement d'une maladie ?",
+ choix:["Un vétérinaire","Un vendeur au hasard","Un voisin"],
+ bonne:0
+},
+
+{
+ titre:"Réussir l'incubation artificielle",
+ type:"payant",
+ description:"Apprendre les principes de l'incubation des œufs.",
+ lecons:[
+  ["Chapitre 1 : Choix des œufs",
+   "Sélectionner des œufs propres, non fissurés et de forme normale."],
+  ["Chapitre 2 : Préparation de l'incubateur",
+   "Vérifier le fonctionnement de l'appareil, le thermomètre et le système d'humidité."],
+  ["Chapitre 3 : Suivi de l'incubation",
+   "Contrôler régulièrement la température, l'humidité et le retournement selon les recommandations de l'appareil."],
+  ["Chapitre 4 : Éclosion",
+   "Préparer une zone propre et adaptée pour accueillir les poussins après leur naissance."]
+ ],
+ question:"Que faut-il vérifier avant de commencer une incubation ?",
+ choix:["Le fonctionnement de l'incubateur","La couleur du bâtiment","La taille des mangeoires"],
+ bonne:0
+},
+
+{
+ titre:"Élevage des canards",
+ type:"payant",
+ description:"Découvrir les techniques d'élevage des canards.",
+ lecons:[
+  ["Chapitre 1 : Choix des canetons",
+   "Choisir des canetons actifs, propres et provenant d'un élevage fiable."],
+  ["Chapitre 2 : Logement",
+   "Prévoir un abri sec, bien ventilé et protégé des prédateurs."],
+  ["Chapitre 3 : Alimentation",
+   "Fournir un aliment équilibré adapté à l'âge et au stade de développement."],
+  ["Chapitre 4 : Santé",
+   "Maintenir une bonne hygiène et surveiller régulièrement les animaux."]
+ ],
+ question:"Comment doit être l'abri des canards ?",
+ choix:["Humide","Sec et protégé","Sans ventilation"],
+ bonne:1
+},
+
+{
+ titre:"Élevage des oies",
+ type:"payant",
+ description:"Apprendre les bases de la conduite d'un élevage d'oies.",
+ lecons:[
+  ["Chapitre 1 : Présentation des oies",
+   "Découvrir les différentes races et les objectifs de production."],
+  ["Chapitre 2 : Habitat",
+   "Prévoir un espace sécurisé, un abri et un accès à une eau propre."],
+  ["Chapitre 3 : Nutrition",
+   "Adapter l'alimentation à l'âge, à la croissance et aux besoins des animaux."],
+  ["Chapitre 4 : Reproduction",
+   "Comprendre la sélection des reproducteurs et le suivi des œufs."]
+ ],
+ question:"Quel élément est indispensable à l'élevage des oies ?",
+ choix:["Un abri sécurisé","Un espace sans eau","Un logement fermé sans air"],
+ bonne:0
+},
+
+{
+ titre:"Fabrication d'aliments pour volailles",
+ type:"payant",
+ description:"Comprendre les matières premières et la formulation alimentaire.",
+ lecons:[
+  ["Chapitre 1 : Matières premières",
+   "Découvrir les céréales, les sources de protéines et les compléments minéraux."],
+  ["Chapitre 2 : Besoins nutritionnels",
+   "Les besoins varient selon l'espèce, l'âge et l'objectif de production."],
+  ["Chapitre 3 : Formulation",
+   "Une ration doit être équilibrée. Une formulation précise nécessite des valeurs nutritionnelles fiables."],
+  ["Chapitre 4 : Conservation",
+   "Conserver les matières premières dans un endroit sec, propre et protégé des nuisibles."]
+ ],
+ question:"Pourquoi faut-il équilibrer une ration ?",
+ choix:["Pour répondre aux besoins nutritionnels","Pour changer la couleur des volailles","Pour supprimer l'eau"],
+ bonne:0
+}
+
 ];
-function afficher(){
-  var s = localStorage.getItem('coursDiallo');
-  var liste = s ? JSON.parse(s) : coursDefaut;
-  var html = "";
-  liste.forEach(function(c){
-    var pdfBtn = c.pdf ? '<br><br><button class="btn-pdf" onclick="window.open(\''+c.pdf+'\',\'_blank\')">📄 Télécharger le PDF</button>' : '';
-    html += '<div class="card"><span class="badge">'+c.badge+'</span><h3>'+c.titre+'</h3><p>'+c.desc+'</p><p class="prix">'+c.prix+' FCFA</p><div class="paiement">💳 Wave / OM : <b>76 567 70 43</b><br>Après paiement, envoie la capture sur WhatsApp</div><button onclick="choisirCours(\''+c.titre.replace(/'/g,"")+'\')">Choisir ce cours</button>'+pdfBtn+'</div>';
+
+function afficherCours(){
+
+ const gratuits = document.getElementById("freeCourses");
+ const payants = document.getElementById("paidCourses");
+
+ gratuits.innerHTML="";
+ payants.innerHTML="";
+
+ formations.forEach((f,index)=>{
+
+  const estGratuit = f.type==="gratuit";
+
+  let html = `
+  <div class="course">
+    <span class="badge ${estGratuit?'free':'paid'}">
+      ${estGratuit?'GRATUIT':'PAYANT - 1 000 FCFA'}
+    </span>
+    <h3>${f.titre}</h3>
+    <p>${f.description}</p>
+    <button onclick="ouvrirCours(${index})">
+      ${estGratuit?'Commencer le cours':'Voir la présentation'}
+    </button>
+    <div id="contenu${index}" class="hidden"></div>
+  </div>`;
+
+  if(estGratuit){
+    gratuits.innerHTML += html;
+  }else{
+    payants.innerHTML += html;
+  }
+
+ });
+
+}
+
+function ouvrirCours(index){
+
+ const f=formations[index];
+ const zone=document.getElementById("contenu"+index);
+
+ if(zone.classList.contains("hidden")){
+
+  let contenu="";
+
+  f.lecons.forEach(lecon=>{
+   contenu+=`
+   <div class="lesson">
+     <h4>${lecon[0]}</h4>
+     <p>${lecon[1]}</p>
+   </div>`;
   });
-  document.getElementById('listeCours').innerHTML = html;
+
+  if(f.type==="gratuit"){
+
+   contenu+=`
+   <div class="quiz">
+    <h4>📝 Quiz de formation</h4>
+    <p>${f.question}</p>
+    ${f.choix.map((c,i)=>`
+      <label class="answer">
+       <input type="radio" name="quiz${index}" value="${i}">
+       ${c}
+      </label>
+    `).join("")}
+    <button onclick="verifierQuiz(${index})">Vérifier ma réponse</button>
+    <p id="resultat${index}"></p>
+   </div>`;
+
+  }else{
+
+   const message=encodeURIComponent(
+    "Bonjour Académie Élevage Diallo. Je souhaite commander la formation : "+f.titre+" au prix de 1 000 FCFA."
+   );
+
+   contenu+=`
+   <div class="lesson">
+    <h4>Accéder à la formation complète</h4>
+    <p>Pour commander cette formation et recevoir le contenu complet, contacte notre équipe sur WhatsApp.</p>
+    <a class="whatsapp" target="_blank"
+       href="https://wa.me/${whatsapp}?text=${message}">
+       Commander sur WhatsApp
+    </a>
+   </div>`;
+
+  }
+
+  zone.innerHTML=contenu;
+  zone.classList.remove("hidden");
+
+ }else{
+  zone.classList.add("hidden");
+ }
+
 }
-function choisirCours(nomCours){
-  var message = "Bonjour Élevage Diallo, je veux acheter la formation : " + nomCours + " (1 000 FCFA). Je vais payer sur Wave / Orange Money au 76 567 70 43. Comment je reçois le PDF ?";
-  window.open("https://wa.me/221765677043?text=" + encodeURIComponent(message), "_blank");
+
+function verifierQuiz(index){
+
+ const reponse=document.querySelector(
+  'input[name="quiz'+index+'"]:checked'
+ );
+
+ const resultat=document.getElementById("resultat"+index);
+
+ if(!reponse){
+  resultat.innerHTML="Choisis une réponse.";
+  return;
+ }
+
+ if(Number(reponse.value)===formations[index].bonne){
+  resultat.innerHTML="✅ Bonne réponse ! Bravo.";
+ }else{
+  resultat.innerHTML="❌ Ce n'est pas la bonne réponse. Relis la leçon et réessaie.";
+ }
+
 }
-afficher();
-// PWA - Installer comme application
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
-var promptInstall = null;
-window.addEventListener('beforeinstallprompt', function(e){
-  e.preventDefault(); promptInstall = e;
-  document.getElementById('btnInstall').style.display = 'block';
-});
-function installerApp(){
-  if(promptInstall){ promptInstall.prompt(); }
-  else { alert('Sur ton téléphone : clique sur les 3 points en haut > Ajouter à l’écran d’accueil'); }
-}
+
+afficherCours();
+
 </script>
+
 </body>
 </html>
