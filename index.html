@@ -142,24 +142,51 @@ function corriger(){var s=0;document.querySelectorAll('.q').forEach(function(el,
 </script>
 </body></html>
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Formation Payante - Académie Élevage Diallo</title>
-<style>body{font-family:Arial;margin:0;background:#fff8e1}header{background:#ff9800;color:#fff;padding:20px;text-align:center}.c{max-width:800px;margin:auto;padding:15px}.card{background:#fff;padding:18px;border-radius:12px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.1)}button{background:#25D366;color:#fff;border:0;padding:14px;border-radius:8px;width:100%;font-weight:bold;cursor:pointer;font-size:16px}.lock{filter:blur(3px)}</style>
+<html lang="fr"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formation Payante</title>
+<style>
+body{font-family:Arial;margin:0;background:#fff8e1;line-height:1.6}
+header{background:#ff9800;color:#fff;padding:20px;text-align:center}
+.c{max-width:850px;margin:auto;padding:15px}
+.card{background:#fff;padding:18px;border-radius:12px;margin:12px 0}
+input{width:100%;padding:12px;border:2px solid #ff9800;border-radius:8px;text-align:center;font-size:18px;font-weight:bold}
+button{background:#25D366;color:#fff;border:0;padding:13px;border-radius:8px;width:100%;font-weight:bold;margin-top:10px}
+</style>
 </head><body>
-<header><h1>🔴 Formation Payante Premium</h1><p>6 Chapitres Complets - Débloque après paiement</p></header>
+<header><h1>🔴 Formation Payante</h1><p>6 Chapitres - Académie Élevage Diallo</p></header>
 <div class="c">
-<div class="card"><h2>Chapitre 1 : Fabrication d'aliment</h2><p class="lock">Formules complètes poulet de chair, pondeuse, comment mélanger, économiser 50%...</p><p>🔒 Contenu bloqué - Paie pour débloquer</p></div>
-<div class="card"><h2>Chapitre 2 : Santé, Hygiène et Vaccination</h2><p class="lock">Calendrier vaccination Newcastle, Gumboro, maladies, comment soigner...</p><p>🔒 Contenu bloqué</p></div>
-<div class="card"><h2>Chapitre 3 : Reproduction et Incubation</h2><p class="lock">Couveuse, température, humidité, 21 jours, erreurs à éviter...</p><p>🔒 Contenu bloqué</p></div>
-<div class="card"><h2>Chapitre 4 : Gestion et Rentabilité</h2><p class="lock">Cahier d'élevage, calcul dépenses, recettes, bénéfice...</p><p>🔒 Contenu bloqué</p></div>
-<div class="card"><h2>Chapitre 5 : Dossier Projet pour Financement</h2><p class="lock">Comment présenter ton projet pour avoir un financement...</p><p>🔒 Contenu bloqué</p></div>
-<div class="card"><h2>Chapitre 6 : Techniques Pro pour Réussir</h2><p class="lock">Secrets des grands éleveurs, comment vendre vite...</p><p>🔒 Contenu bloqué</p></div>
 
 <div class="card" style="text-align:center">
-<h2>Comment débloquer ?</h2>
-<p>1. Paie sur <b>Wave / Orange Money : 76 567 70 43</b><br>2. Envoie la capture sur WhatsApp<br>3. On t'envoie le code de déblocage</p>
-<button onclick="window.open('https://wa.me/221765677043?text=Bonjour, je veux débloquer la Formation Payante 6 Chapitres','_blank')">💬 Payer et Débloquer sur WhatsApp</button>
-<br><br><button onclick="location.href='formation-gratuite.html'" style="background:#1a7a2e">← Retour à la Gratuite</button>
+<h2>🔒 Cours Bloqué</h2>
+<p>1. Paie Wave / OM : <b>76 567 70 43</b><br>
+2. Envoie capture sur WhatsApp<br>
+3. On t'envoie ton code</p>
+<input id="code" placeholder="Entre ton code ici">
+<button onclick="debloquer()">🔓 DÉBLOQUER LE COURS</button>
+<p id="msg"></p>
+<button onclick="window.open('https://wa.me/221765677043?text=Bonjour, j ai payé la formation payante, envoyez-moi mon code','_blank')" style="background:#ff9800">💳 J'ai payé, demander mon code</button>
 </div>
+
+<div id="cours" style="display:none">
+<div class="card"><h2>CHAPITRE 1 : Fabrication d'Aliment</h2><p>Maïs 55kg + Son blé 8kg + Soja 28kg + Poisson 5kg + Coquille 2kg + Sel 0,5kg + Prémix 1,5kg = 100kg. Tu économises 170F/kg.</p></div>
+<div class="card"><h2>CHAPITRE 2 : Santé et Vaccination</h2><p>Jour 1 : Newcastle - Jour 14 : Gumboro 1 - Jour 21 : Gumboro 2 - Jour 28 : Newcastle rappel.</p></div>
+<div class="card"><h2>CHAPITRE 3 : Reproduction et Incubation</h2><p>Couveuse 37,5°, Humidité 55% puis 70%. Poulet 21 jours, Dinde 28 jours, Oie 30 jours.</p></div>
+<div class="card"><h2>CHAPITRE 4 : Gestion et Rentabilité</h2><p>100 poulets : Dépenses 190.000F - Vente 332.500F - Bénéfice 142.500F en 45 jours.</p></div>
+<div class="card"><h2>CHAPITRE 5 : Dossier Financement</h2><p>1. Qui es-tu ? 2. Ton projet 3. Coût 4. Gain 5. Remboursement.</p></div>
+<div class="card"><h2>CHAPITRE 6 : Techniques Pro</h2><p>Commence petit, vide sanitaire 15 jours, pèse chaque semaine, vends avant les fêtes. 🎉 Félicitations !</p></div>
 </div>
+
+<button onclick="location.href='index.html'">← Retour Accueil</button>
+</div>
+
+<script>
+if(localStorage.getItem('paye')=='oui'){document.getElementById('cours').style.display='block';}
+function debloquer(){
+var c=document.getElementById('code').value.trim().toUpperCase();
+if(c=='DIALLO2026'){localStorage.setItem('paye','oui');document.getElementById('cours').style.display='block';document.getElementById('msg').innerText='✅ Cours débloqué ! Bonne formation 👏';}
+else{document.getElementById('msg').innerText='❌ Code faux. Paie d abord et demande ton code sur WhatsApp.';}
+}
+</script>
 </body></html>
